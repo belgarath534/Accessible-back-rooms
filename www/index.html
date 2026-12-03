@@ -142,7 +142,13 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
         <button id="mNews"><span data-l="en">What's new</span><span data-l="pt">Novidades</span></button>
         <button id="mCredits"><span data-l="en">Credits</span><span data-l="pt">Créditos</span></button>
         <a id="mDiscord" class="linkBtn" href="https://discord.gg/s85X4c6Fns" target="_blank" rel="noopener"><span data-l="en">Join our Discord community</span><span data-l="pt">Entre na nossa comunidade no Discord</span></a>
-        <a id="mFeedback" class="linkBtn" href="#" target="_blank" rel="noopener" hidden><span data-l="en">Send feedback or report a bug</span><span data-l="pt">Enviar opinião ou relatar um bug</span></a>
+        <button id="mFeedback" aria-expanded="false" aria-controls="fbBox"><span data-l="en">Send feedback or report a bug</span><span data-l="pt">Enviar opinião ou relatar um bug</span></button>
+        <div id="fbBox" class="stack" hidden><h2 id="fbH" tabindex="-1"><span data-l="en">Feedback</span><span data-l="pt">Opinião</span></h2>
+          <p><span data-l="en">Your message goes to the developer by email. Do not include personal information. The game version and your device type are added for you.</span><span data-l="pt">Sua mensagem vai para o desenvolvedor por e-mail. Não inclua informações pessoais. A versão do jogo e o tipo do seu aparelho são adicionados para você.</span></p>
+          <div class="stack" role="group" aria-label="Type"><button class="fbType" data-v="bug" aria-pressed="false"><span data-l="en">Bug or something not working</span><span data-l="pt">Bug ou algo que não funciona</span></button><button class="fbType" data-v="idea" aria-pressed="false"><span data-l="en">Idea or suggestion</span><span data-l="pt">Ideia ou sugestão</span></button><button class="fbType" data-v="feedback" aria-pressed="false"><span data-l="en">General feedback</span><span data-l="pt">Opinião geral</span></button></div>
+          <label for="fbText"><span data-l="en">Tell us what happened, or what you think. For a bug, say what you were doing.</span><span data-l="pt">Conte o que aconteceu, ou o que você acha. Para um bug, diga o que você estava fazendo.</span></label><textarea id="fbText" rows="5" maxlength="2000"></textarea>
+          <label for="fbReply"><span data-l="en">Discord name or email, only if you want a reply (optional)</span><span data-l="pt">Nome no Discord ou e-mail, só se quiser resposta (opcional)</span></label><input id="fbReply" type="text" maxlength="120" autocomplete="off">
+          <button id="fbSend" class="primary"><span data-l="en">Send</span><span data-l="pt">Enviar</span></button></div>
       </div>
       <p class="version"><span data-l="en">Version</span><span data-l="pt">Versão</span> <span class="ver"></span></p>
     </div>
@@ -1137,15 +1143,10 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
 <script>
 "use strict";
 const VERSION='1.7.1';
-// Player feedback form (Google Forms). FEEDBACK_ENTRY is the id of the "Game version and device"
-// question, filled in for the player. Empty FEEDBACK_URL hides the button.
-const FEEDBACK_URL='', FEEDBACK_ENTRY='';
-function feedbackLink(){if(!FEEDBACK_URL)return '';const C=window.Capacitor;
-  const plat=C&&C.getPlatform?C.getPlatform():'web';const ua=navigator.userAgent;
-  const dev=plat==='ios'?'iPhone/iPad iOS '+((ua.match(/OS (\d+[_\d]*)/)||[,''])[1].replace(/_/g,'.')):plat==='android'?'Android '+((ua.match(/Android ([\d.]+)/)||[,''])[1]):'Web';
-  const info='Version '+VERSION+', '+dev+(LANG==='pt'?', PT':', EN');
-  if(!FEEDBACK_ENTRY)return FEEDBACK_URL;
-  return FEEDBACK_URL.split('?')[0]+'?usp=pp_url&entry.'+FEEDBACK_ENTRY+'='+encodeURIComponent(info);}
+// Player feedback: sent to the developer's email through Formspree, like Night Watch and Dungeon Descent.
+const FEEDBACK_URL='https://formspree.io/f/mkjnkenn';
+function fbDevice(){const C=window.Capacitor,plat=C&&C.getPlatform?C.getPlatform():'web',ua=navigator.userAgent;
+  return plat==='ios'?'iOS '+((ua.match(/OS (\d+[_\d]*)/)||[,''])[1].replace(/_/g,'.')):plat==='android'?'Android '+((ua.match(/Android ([\d.]+)/)||[,''])[1]):'Web';}
 /* ============================== helpers ============================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const rand=n=>Math.floor(Math.random()*n);
@@ -1282,6 +1283,11 @@ const PT={
  'Kokoro voice: {p} percent':'Voz Kokoro: {p} por cento',
  'Download the Kokoro voice first, with the button below. It is about 150 megabytes, one time.':'Baixe a voz Kokoro primeiro, com o botão abaixo. São cerca de 150 megabytes, uma vez só.',
  'Kokoro narrator on.':'Narrador Kokoro ligado.',
+ 'Feedback. Choose bug, idea, or general feedback, write your message, then press Send.':'Opinião. Escolha bug, ideia, ou opinião geral, escreva sua mensagem, e aperte Enviar.',
+ 'Selected: {a}':'Selecionado: {a}',
+ 'Write your message first.':'Escreva sua mensagem primeiro.',
+ 'Thank you! Your feedback was sent.':'Obrigado! Sua opinião foi enviada.',
+ 'Sorry, the feedback could not be sent. Check your internet connection and try again.':'Desculpe, não foi possível enviar. Verifique sua internet e tente de novo.',
  'High quality Kokoro voice.':'Voz Kokoro em alta qualidade.',
  'Smaller, radio-like Kokoro voice.':'Voz Kokoro menor, tipo rádio.',
  'System voice on.':'Voz do sistema ligada.',
@@ -4861,7 +4867,20 @@ $('#kokDl').addEventListener('click',()=>KOK.install('small'));
 $('#kokDlHq').addEventListener('click',()=>KOK.install('hq'));
 $('#kokDel').addEventListener('click',()=>KOK.drop());
 $('#kokPreview').addEventListener('click',kokPreview);
-{const fb=$('#mFeedback');if(fb&&FEEDBACK_URL){fb.hidden=false;fb.href=feedbackLink();fb.addEventListener('click',()=>{fb.href=feedbackLink();});}}
+{let fbT='';const box=$('#fbBox'),btn=$('#mFeedback');
+  btn.addEventListener('click',()=>{const open=box.hidden;box.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){setTimeout(()=>$('#fbH').focus(),40);say(t('Feedback. Choose bug, idea, or general feedback, write your message, then press Send.'),{log:false});}});
+  $$('.fbType').forEach(b=>b.addEventListener('click',()=>{fbT=b.dataset.v;$$('.fbType').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));say(t('Selected: {a}',{a:b.textContent.trim()}),{log:false});}));
+  $('#fbSend').addEventListener('click',async()=>{const msg=$('#fbText').value.trim();
+    if(!msg)return say(t('Write your message first.'),{log:false});
+    const sb=$('#fbSend');sb.disabled=true;
+    try{const r=await fetch(FEEDBACK_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({_subject:'Accessible Backrooms '+(fbT||'feedback')+' (v'+VERSION+')',game:'Accessible Backrooms',type:fbT||'(not chosen)',message:msg,reply_to:$('#fbReply').value.trim()||'(none)',version:VERSION,device:fbDevice(),language:LANG})});
+      if(!r.ok)throw new Error(r.status);
+      $('#fbText').value='';$('#fbReply').value='';fbT='';$$('.fbType').forEach(x=>x.setAttribute('aria-pressed','false'));box.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();
+      say(t('Thank you! Your feedback was sent.'));
+    }catch(e){say(t('Sorry, the feedback could not be sent. Check your internet connection and try again.'));}
+    sb.disabled=false;});}
 $('#kokSpeed').addEventListener('input',e=>{S.ksp=+(+e.target.value).toFixed(1);lsSet('br_ksp',S.ksp);e.target.setAttribute('aria-valuetext',S.ksp.toFixed(1)+'x');});
 $('#kokVol').addEventListener('input',e=>{S.kvol=Math.round(+e.target.value)/100;lsSet('br_kvol',S.kvol);e.target.setAttribute('aria-valuetext',Math.round(S.kvol*100)+'%');});
 $('#kokVol').addEventListener('change',()=>{clearTimeout(KOK.spT);KOK.spT=setTimeout(kokPreview,400);});
