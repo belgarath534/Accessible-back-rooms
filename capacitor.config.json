@@ -5,5 +5,13 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#000000"
+  },
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "appReadyTimeout": 15000,
+      "resetWhenUpdate": true
+    }
   }
 }
