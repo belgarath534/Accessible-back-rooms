@@ -40,9 +40,15 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           path: private-keys
       - name: Signing key
+        env:
+          PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          KS=$(find private-keys -type f \( -name '*.jks' -o -name '*.keystore' \) | head -1)
-          if [ -z "$KS" ]; then echo "::error::No .jks or .keystore file in iOS-certificates"; exit 1; fi
+          # the private repository can hold several apps' keys: use the one this password opens
+          KS=""
+          while IFS= read -r f; do
+            if keytool -list -keystore "$f" -storepass "$PW" >/dev/null 2>&1; then KS="$f"; break; fi
+          done < <(find private-keys -type f \( -name '*.jks' -o -name '*.keystore' \) | sort)
+          if [ -z "$KS" ]; then echo "::error::No key file in iOS-certificates opens with ANDROID_KEYSTORE_PASSWORD"; exit 1; fi
           echo "Using $(basename "$KS")"
           cp "$KS" $RUNNER_TEMP/upload.jks
           rm -rf private-keys
