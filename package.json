@@ -19,6 +19,7 @@
     "@capgo/capacitor-updater": "^7.53.0",
     "capacitor-game-connect-7": "^7.0.5",
     "capacitor-icloud-sync": "^0.2.0",
-    "leo-game-center": "file:native/game-center"
+    "leo-game-center": "file:native/game-center",
+    "leo-kokoro": "file:native/kokoro"
   }
 }

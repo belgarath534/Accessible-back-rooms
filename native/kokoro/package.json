@@ -1,0 +1,9 @@
+{
+  "name": "leo-kokoro",
+  "version": "1.0.0",
+  "description": "Kokoro narrator voice (on-device, offline) for Leo Productions games, using sherpa-onnx",
+  "main": "index.js",
+  "license": "MIT",
+  "capacitor": { "ios": { "src": "ios" } },
+  "peerDependencies": { "@capacitor/core": "^7.0.0" }
+}

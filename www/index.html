@@ -207,6 +207,12 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
       <button class="choice" data-set="vvol" data-val="0.6"><span data-l="en">Low</span><span data-l="pt">Baixo</span></button><button class="choice" data-set="vvol" data-val="0.8"><span data-l="en">Medium</span><span data-l="pt">Médio</span></button><button class="choice" data-set="vvol" data-val="1"><span data-l="en">High</span><span data-l="pt">Alto</span></button></div></div>
     <div class="setRow" role="group" aria-labelledby="sl10"><span class="lab" id="sl10"><span data-l="en">Lower the music while the narrator speaks</span><span data-l="pt">Abaixar a música enquanto o narrador fala</span></span><div class="opts">
       <button class="choice" data-set="duck" data-val="1"><span data-l="en">On</span><span data-l="pt">Ligado</span></button><button class="choice" data-set="duck" data-val="0"><span data-l="en">Off</span><span data-l="pt">Desligado</span></button></div></div>
+    <div class="setRow kokRow" role="group" aria-labelledby="slKok" hidden><span class="lab" id="slKok"><span data-l="en">Narrator voice</span><span data-l="pt">Voz do narrador</span></span><div class="opts">
+      <button class="choice" data-set="kok" data-val="0"><span data-l="en">System voice</span><span data-l="pt">Voz do sistema</span></button><button class="choice" data-set="kok" data-val="1"><span data-l="en">Kokoro</span><span data-l="pt">Kokoro</span></button></div></div>
+    <div class="kokRow" hidden><label for="kokVoice"><span data-l="en">Kokoro voice</span><span data-l="pt">Voz do Kokoro</span></label><select id="kokVoice"></select>
+      <div class="stack"><button id="kokPreview"><span data-l="en">Hear this voice</span><span data-l="pt">Ouvir esta voz</span></button>
+      <button id="kokDl"><span data-l="en">Download the Kokoro voice, about 150 megabytes, one time</span><span data-l="pt">Baixar a voz Kokoro, cerca de 150 megabytes, uma vez só</span></button>
+      <button id="kokDel" hidden><span data-l="en">Delete the Kokoro voice from this phone</span><span data-l="pt">Apagar a voz Kokoro deste celular</span></button></div></div>
     <div class="setRow"><span class="lab"><span data-l="en">Voice commands</span><span data-l="pt">Comandos de voz</span></span><div class="opts">
       <button id="openWords"><span data-l="en">Custom voice words</span><span data-l="pt">Palavras de voz personalizadas</span></button></div></div>
     <div class="setRow" role="group" aria-labelledby="sl6"><span class="lab" id="sl6"><span data-l="en">Jump scares</span><span data-l="pt">Sustos</span></span><div class="opts">
@@ -215,7 +221,7 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
       <button class="choice" data-set="gfx" data-val="3d"><span data-l="en">3D</span><span data-l="pt">3D</span></button><button class="choice" data-set="gfx" data-val="classic"><span data-l="en">Classic</span><span data-l="pt">Clássico</span></button></div></div>
     <div class="setRow" role="group" aria-labelledby="sl7"><span class="lab" id="sl7"><span data-l="en">Difficulty</span><span data-l="pt">Dificuldade</span></span><div class="opts">
       <button class="choice" data-set="diff" data-val="easy"><span data-l="en">Easy</span><span data-l="pt">Fácil</span></button><button class="choice" data-set="diff" data-val="normal">Normal</button><button class="choice" data-set="diff" data-val="nightmare"><span data-l="en">Nightmare</span><span data-l="pt">Pesadelo</span></button></div></div>
-    <div class="setRow" role="group" aria-labelledby="sl9"><span class="lab" id="sl9"><span data-l="en">Monster brain</span><span data-l="pt">Cérebro dos monstros</span></span><div class="opts">
+    <div class="setRow" role="group" aria-labelledby="slBrain"><span class="lab" id="slBrain"><span data-l="en">Monster brain</span><span data-l="pt">Cérebro dos monstros</span></span><div class="opts">
       <button class="choice" data-set="brain" data-val="classic"><span data-l="en">Classic</span><span data-l="pt">Clássico</span></button><button class="choice" data-set="brain" data-val="smart"><span data-l="en">Smart</span><span data-l="pt">Esperto</span></button><button class="choice" data-set="brain" data-val="ml"><span data-l="en">Learned</span><span data-l="pt">Aprendido</span></button></div></div>
     <div class="stack">
       <button id="cloudSave"><span data-l="en">Back up to iCloud now</span><span data-l="pt">Fazer backup no iCloud agora</span></button>
@@ -300,6 +306,7 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
         <li>New creature: the Music Box Man. On some levels, near the exit, all the music stops and a music box starts to play. Move only while it plays. When it stops, freeze. You get one second. Listen, look and status are safe. If he sees you move, he walks you back to where the room began.</li>
         <li>New achievement: Statue. Get past the Music Box Man without moving in the silence even once.</li>
         <li>New: join the Accessible Backrooms community on Discord, from the main menu. Share your scores, tips, bug reports and ideas.</li>
+        <li>New narrator voice on iPhone: Kokoro, a natural voice that runs right on your phone, offline. Download it once in Settings (about 150 megabytes), then pick from 28 English voices, like Lewis, Emma or Michael, and 3 Brazilian Portuguese voices. VoiceOver and the system voice still work as before.</li>
         <li>He waits in Endless mode from depth 4 and in some extra levels.</li>
         <li>Music box songs by Aureolus_Omicron, from OpenGameArt (public domain). Thank you!</li>
       </ul>
@@ -618,6 +625,7 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
         <li>Nova criatura: o Homem da Caixinha de Música. Em alguns níveis, perto da saída, toda a música para e uma caixinha de música começa a tocar. Só se mexa enquanto ela toca. Quando parar, congele. Você tem um segundo. Escutar, olhar e status são seguros. Se ele vir você se mexer, ele leva você de volta para onde a sala começou.</li>
         <li>Nova conquista: Estátua. Passe pelo Homem da Caixinha de Música sem se mexer no silêncio nem uma vez.</li>
         <li>Novidade: entre na comunidade do Backrooms Acessível no Discord, pelo menu principal. Compartilhe suas pontuações, dicas, bugs e ideias.</li>
+        <li>Nova voz de narrador no iPhone: Kokoro, uma voz natural que roda direto no seu celular, sem internet. Baixe uma vez nas Configurações (cerca de 150 megabytes) e escolha entre 3 vozes em português do Brasil, Dora, Alex e Santa, e 28 vozes em inglês. O VoiceOver e a voz do sistema continuam funcionando como antes.</li>
         <li>Ele espera no modo infinito a partir da profundidade 4 e em alguns níveis extras.</li>
         <li>Músicas da caixinha por Aureolus_Omicron, do OpenGameArt (domínio público). Obrigado!</li>
       </ul>
@@ -1007,6 +1015,7 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
     <p data-l="en"><b>Accessible Backrooms</b>, designed and built with Claude Code. Inspired by the Backrooms, a shared internet legend, and the community wiki that grew around it.</p>
     <p data-l="pt"><b>Backrooms Acessível</b>, criado e construído com o Claude Code. Inspirado nos Backrooms, uma lenda compartilhada da internet, e na wiki da comunidade que cresceu em volta dela.</p>
     <h2><span data-l="en">Music</span><span data-l="pt">Música</span></h2>
+    <p><span data-l="en">Narrator voice</span><span data-l="pt">Voz do narrador</span>: Kokoro by hexgrad (<a href="https://huggingface.co/hexgrad/Kokoro-82M">Apache 2.0</a>), run with sherpa-onnx by k2-fsa (<a href="https://github.com/k2-fsa/sherpa-onnx">Apache 2.0</a>).</p>
     <p>Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>): “Dark Hallway”, “Unseen Horrors”, “Dark Fog”, “Penumbra”, “Gathering Darkness”, “Lightless Dawn”, “Long Note Four”, “Echoes of Time v2”, “Spider Eyes”, “Ossuary 6 - Air”, “The Dread”, “Night of Chaos”, “Hush”, “Unnatural Situation”, “Oppressive Gloom”, “Ghost Story”, “Darkling”, “Ghostpocalypse - 7 Master”, “Ghost Processional”, “Static Motion”, “The House of Leaves”, “Bathed in the Light”, “Dark Times”, “Monkeys Spinning Monkeys”, “Anguish”, “Ossuary 1 - A Beginning”, “Ossuary 2 - Turn”, “Ossuary 5 - Rest”, “Long Note One”, “Long Note Three”, “Darkest Child”, “Interloper”, “Classic Horror 1”, “Night Cave”, “Dark Walk”, “Nightmare Machine”, “Shadowlands 4 - Breath”, “Black Vortex”, “Some Amount of Evil”. <span data-l="en">Licensed under</span><span data-l="pt">Licença</span> <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.</p>
     <h2><span data-l="en">Sound effects</span><span data-l="pt">Efeitos sonoros</span></h2>
     <p>“Female Screams”, congusbongus, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
@@ -1250,6 +1259,15 @@ const PT={
  'You find a keycard! Now the exit door will open.':'Você encontra um cartão de acesso! Agora a porta de saída vai abrir.',
  'You find a cassette tape and press play.':'Você encontra uma fita cassete e aperta play.',
  'Your flashlight flickers and dies.':'Sua lanterna pisca e apaga.',
+ 'Downloading the Kokoro voice. You can keep playing; I will tell you when it is ready.':'Baixando a voz Kokoro. Você pode continuar jogando; eu aviso quando estiver pronta.',
+ 'The Kokoro voice is ready. This is how the narrator sounds now.':'A voz Kokoro está pronta. É assim que o narrador soa agora.',
+ 'The Kokoro download stopped: {e}. Try again when you have a good connection.':'O download do Kokoro parou: {e}. Tente de novo quando tiver uma boa conexão.',
+ 'The Kokoro voice was deleted. The system voice is back.':'A voz Kokoro foi apagada. A voz do sistema voltou.',
+ 'Downloading the Kokoro voice: {p} percent':'Baixando a voz Kokoro: {p} por cento',
+ 'Kokoro voice: {p} percent':'Voz Kokoro: {p} por cento',
+ 'Download the Kokoro voice first, with the button below. It is about 150 megabytes, one time.':'Baixe a voz Kokoro primeiro, com o botão abaixo. São cerca de 150 megabytes, uma vez só.',
+ 'Kokoro narrator on.':'Narrador Kokoro ligado.',
+ 'System voice on.':'Voz do sistema ligada.',
  'All the music stops. Ahead, near the exit, a music box begins to play a slow waltz. Something tall is winding it. Move only while the music plays. When it stops, freeze. Listen and status are safe.':'Toda a música para. À frente, perto da saída, uma caixinha de música começa a tocar uma valsa lenta. Algo alto está dando corda nela. Só se mexa enquanto a música toca. Quando ela parar, congele. Escutar e status são seguros.',
  'You moved.':'Você se mexeu.',
  'You moved. The music box is silent, and a long cold hand settles on your shoulder. It walks you all the way back to where the room began, and you lose {n} sanity. Then, slowly, it winds the box again.':'Você se mexeu. A caixinha de música está em silêncio, e uma mão comprida e fria pousa no seu ombro. Ela leva você de volta até onde a sala começou, e você perde {n} de sanidade. Então, devagar, ela dá corda na caixinha de novo.',
@@ -1712,7 +1730,7 @@ function applyLang(){
 
 /* ============================== settings ============================== */
 const S={ voice:lsGet('br_voice',true), narr:lsGet('br_narr',true), vis:lsGet('br_vis',false), rate:lsGet('br_rate',1.1), music:lsGet('br_musicv',0.7),
-  fx:lsGet('br_fx',1), scares:lsGet('br_scares',true), gfx:lsGet('br_gfx','3d'), hard:false, vvol:lsGet('br_vvol',1), duck:lsGet('br_duck',true), diff:lsGet('br_diff','normal'), brain:lsGet('br_brain','classic'), mic:false };
+  fx:lsGet('br_fx',1), scares:lsGet('br_scares',true), gfx:lsGet('br_gfx','3d'), hard:false, vvol:lsGet('br_vvol',1), duck:lsGet('br_duck',true), diff:lsGet('br_diff','normal'), brain:lsGet('br_brain','classic'), kok:lsGet('br_kok',false), kv:lsGet('br_kv',{en:'bm_lewis',pt:'pf_dora'}), mic:false };
 const DIFFS={
   easy:{label:'Easy',drain:0.5,hit:18,scare:5,water:2,chase:0.7,idle:15000,sense:-1,moth:3},
   normal:{label:'Normal',drain:0.8,hit:25,scare:10,water:0,chase:1,idle:10000,sense:0,moth:5},
@@ -2376,7 +2394,7 @@ function audioBackground(away){
   if(away===!!A.bg)return; A.bg=away;
   if(away){
     Object.values(TR).forEach(tr=>{try{tr.el.pause();}catch(e){}});
-    try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}
+    TTS.cancel();
     try{if(A.ctx&&A.ctx.state==='running')A.ctx.suspend();}catch(e){}
   }else setTimeout(audioWake,300);
 }
@@ -2418,7 +2436,7 @@ function musicBox(on){if(!A.ctx)return;if(on===MB.on)return;MB.on=on;clearTimeou
 
 /* ---------- jump scare ---------- */
 function jumpscare(){
-  if('speechSynthesis' in window)speechSynthesis.cancel();
+  TTS.cancel();
   if(!A.ctx){G.holdSpeech=performance.now()+600;return;}
   if(performance.now()-(G.lastJump||0)<4000){G.holdSpeech=Math.max(G.holdSpeech||0,performance.now()+600);return;}
   G.lastJump=performance.now();
@@ -2551,6 +2569,53 @@ function ambience(){
 /* ============================== speech output ============================== */
 const live=$('#live'), logEl=$('#log');
 let voice=null, voice2=null, speakingText='', speaking=false, lastSpeakEnd=0, speakStart=0;
+// ---------- Kokoro narrator (1.7): an open-source voice that runs on the iPhone, offline ----------
+// Optional download in Settings. Lines go to the native plugin (native/kokoro); anything it
+// cannot say falls back to the system voice. Kokoro by hexgrad (Apache-2.0), run with sherpa-onnx.
+const KOK=(function(){
+  const C=window.Capacitor;
+  const P=C&&C.isNativePlatform&&C.isNativePlatform()&&C.getPlatform&&C.getPlatform()==='ios'&&C.Plugins&&C.Plugins.Kokoro;
+  const V={en:[['bm_lewis',27,'Lewis','British, male'],['bm_george',26,'George','British, male'],['bm_daniel',24,'Daniel','British, male'],['bm_fable',25,'Fable','British, male'],
+      ['bf_emma',21,'Emma','British, female'],['bf_isabella',22,'Isabella','British, female'],['bf_alice',20,'Alice','British, female'],['bf_lily',23,'Lily','British, female'],
+      ['am_michael',16,'Michael','American, male'],['am_fenrir',14,'Fenrir','American, male'],['am_puck',18,'Puck','American, male'],['am_adam',11,'Adam','American, male'],['am_echo',12,'Echo','American, male'],['am_eric',13,'Eric','American, male'],['am_liam',15,'Liam','American, male'],['am_onyx',17,'Onyx','American, male'],['am_santa',19,'Santa','American, male'],
+      ['af_heart',3,'Heart','American, female'],['af_bella',2,'Bella','American, female'],['af_nicole',6,'Nicole','American, female'],['af_sarah',9,'Sarah','American, female'],['af_sky',10,'Sky','American, female'],['af_nova',7,'Nova','American, female'],['af_alloy',0,'Alloy','American, female'],['af_aoede',1,'Aoede','American, female'],['af_jessica',4,'Jessica','American, female'],['af_kore',5,'Kore','American, female'],['af_river',8,'River','American, female']],
+    pt:[['pf_dora',42,'Dora','feminina'],['pm_alex',43,'Alex','masculina'],['pm_santa',44,'Santa','masculina']]};
+  const K={available:!!P,installed:false,downloading:false,pending:new Map(),id:1,V,lastPct:-1};
+  const lang=()=>LANG==='pt'?'pt':'en';
+  const find=(l,key)=>V[l].find(v=>v[0]===key)||V[l][0];
+  const main=()=>find(lang(),(S.kv||{})[lang()]);
+  const alt=()=>{const m=main(),l=lang();if(l==='pt')return find('pt',m[0]==='pf_dora'?'pm_alex':'pf_dora');return find('en',/^.m_/.test(m[0])?'af_heart':'bm_george');};
+  K.voiceFor=u=>(u&&u.voice&&typeof voice2!=='undefined'&&u.voice===voice2&&voice2!==voice)?alt():main();
+  K.on=()=>K.available&&K.installed&&!!S.kok;
+  K.busy=()=>K.pending.size>0;
+  K.speak=u=>{if(!K.on())return false;const id=K.id++;K.pending.set(id,u);const v=K.voiceFor(u);
+    P.speak({id,text:u.text,sid:v[1],lang:lang(),british:/^b/.test(v[0]),speed:Math.max(0.6,Math.min(2,u.rate||1)),volume:u.volume??1})
+      .catch(()=>{K.pending.delete(id);try{speechSynthesis.speak(u);}catch(e){}});return true;};
+  K.cancel=()=>{if(!P)return;K.pending.clear();P.stop().catch(()=>{});};
+  K.prepare=()=>{if(K.on()){const v=main();P.prepare({lang:lang(),british:/^b/.test(v[0])}).catch(()=>{});}};
+  K.install=()=>{if(!P||K.downloading)return;K.downloading=true;K.lastPct=-1;kokUI();
+    say(t('Downloading the Kokoro voice. You can keep playing; I will tell you when it is ready.'),{log:false});
+    P.install({url:'https://accessible-backrooms.leonardomachado39137.workers.dev/kokoro/'})
+      .then(()=>{K.downloading=false;K.installed=true;S.kok=true;lsSet('br_kok',true);syncChoices();K.prepare();
+        setTimeout(()=>say(t('The Kokoro voice is ready. This is how the narrator sounds now.')),300);})
+      .catch(e=>{K.downloading=false;kokUI();say(t('The Kokoro download stopped: {e}. Try again when you have a good connection.',{e:(e&&e.message)||''}),{log:false});});};
+  K.drop=()=>{if(!P)return;P.remove().then(()=>{K.installed=false;S.kok=false;lsSet('br_kok',false);syncChoices();say(t('The Kokoro voice was deleted. The system voice is back.'),{log:false});}).catch(()=>{});};
+  if(P){
+    P.addListener('start',e=>{const u=K.pending.get(e.id);if(u)try{u.dispatchEvent(new Event('start'));}catch(x){}});
+    P.addListener('end',e=>{const u=K.pending.get(e.id);K.pending.delete(e.id);if(u){if(e.failed){try{speechSynthesis.speak(u);}catch(x){}}else try{u.dispatchEvent(new Event('end'));}catch(x){}}});
+    P.addListener('progress',e=>{const pct=Math.floor(e.done*100/Math.max(1,e.total));if(pct>=K.lastPct+20&&pct<100){K.lastPct=pct-pct%20;const b=$('#kokDl');if(b)b.textContent=t('Downloading the Kokoro voice: {p} percent',{p:pct});live.textContent=t('Kokoro voice: {p} percent',{p:pct});}});
+    P.status().then(r=>{K.installed=!!r.installed;K.downloading=!!r.installing;kokUI();K.prepare();}).catch(()=>{});
+  }
+  return K;
+})();
+const TTS={speak(u){if(KOK.speak(u))return;speechSynthesis.speak(u);},cancel(){KOK.cancel();try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}},speaking(){return KOK.busy()||('speechSynthesis' in window&&speechSynthesis.speaking);}};
+function kokUI(){const rows=$$('.kokRow');rows.forEach(r=>r.hidden=!KOK.available);if(!KOK.available)return;
+  const l=LANG==='pt'?'pt':'en',sel=$('#kokVoice');if(!sel)return;const cur=(S.kv||{})[l];
+  sel.innerHTML=KOK.V[l].map(v=>'<option value="'+v[0]+'"'+(v[0]===cur?' selected':'')+'>'+v[2]+', '+(l==='pt'?'voz '+v[3]:v[3])+'</option>').join('');
+  sel.disabled=!KOK.installed;$('#kokPreview').hidden=!KOK.installed;$('#kokDel').hidden=!KOK.installed;$('#kokDl').hidden=KOK.installed;
+  if(!KOK.downloading)$('#kokDl').innerHTML='<span data-l="en">Download the Kokoro voice, about 150 megabytes, one time</span><span data-l="pt">Baixar a voz Kokoro, cerca de 150 megabytes, uma vez só</span>';}
+function kokPreview(){const l=LANG==='pt'?'pt':'en';const v=KOK.V[l].find(x=>x[0]===(S.kv||{})[l])||KOK.V[l][0];
+  say(l==='pt'?'Olá, eu sou '+v[2]+'. Bem-vindo aos Backrooms. Tente não fazer barulho.':'Hello, I am '+v[2]+'. Welcome to the Backrooms. Try not to make a sound.',{log:false});}
 function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();
   if(LANG==='pt'){const pt=vs.filter(v=>/^pt/i.test(v.lang));const br=pt.filter(v=>/BR/i.test(v.lang));const pool=br.length?br:pt;
     voice=pool.find(v=>/natural|google|luciana|francisca|felipe|antonio/i.test(v.name))||pool[0]||null;
@@ -2569,8 +2634,8 @@ function say(text,{log=true,extras}={}){
   if(log){const li=document.createElement('li');li.textContent=full;logEl.prepend(li);while(logEl.children.length>5)logEl.lastChild.remove();G.history=[full,...(G.history||[])].slice(0,5);}
   live.textContent=''; setTimeout(()=>{live.textContent=full;},40);
   const tok=G.sayTok=(G.sayTok||0)+1;
-  if(S.narr&&'speechSynthesis' in window){
-    speechSynthesis.cancel(); speakingText=full.toLowerCase(); speakStart=performance.now(); speaking=true; duck(true); setTimeout(()=>{if(tok===G.sayTok&&!speaking)duck(false);},full.length*95/S.rate+2500);
+  if(S.narr&&('speechSynthesis' in window||KOK.on())){
+    TTS.cancel(); speakingText=full.toLowerCase(); speakStart=performance.now(); speaking=true; duck(true); setTimeout(()=>{if(tok===G.sayTok&&!speaking)duck(false);},full.length*95/S.rate+2500);
     const segs=[]; let grp=(text.match(/[^.!?]+[.!?]*/g)||[text]).map(p=>utter(p.trim()));
     ex.forEach(e=>{if(e.label)grp.push(utter(e.label));const clip=voClip(e);
       if(clip){segs.push(grp);grp=[];segs.push({clip,pos:e.pos});}
@@ -2579,7 +2644,7 @@ function say(text,{log=true,extras}={}){
     const runSeg=i=>{if(tok!==G.sayTok)return; if(i>=segs.length){speaking=false;lastSpeakEnd=performance.now();duck(false);return;}
       const sg=segs[i];
       if(Array.isArray(sg)){if(!sg.length)return runSeg(i+1);let done=false;const fin=()=>{if(done)return;done=true;runSeg(i+1);};
-        const lu=sg[sg.length-1];lu.onend=lu.onerror=fin;sg.forEach(u=>speechSynthesis.speak(u));
+        const lu=sg[sg.length-1];lu.onend=lu.onerror=fin;sg.forEach(u=>TTS.speak(u));
         if(i<segs.length-1)setTimeout(fin,sg.reduce((a,u)=>a+u.text.length,0)*90/S.rate+1500);}
       else{speaking=true;const d=playClip(sg.clip,sg.pos);setTimeout(()=>runSeg(i+1),d*1000+250);}};
     runSeg(0);
@@ -2640,7 +2705,7 @@ function srEcho(tx){if(performance.now()-lastFocus.at>3500||!lastFocus.label.tri
   if(!words.length)return true;return lastFocus.label.includes(' '+words.join(' ')+' ');}
 function heardSpeech(alts){
   if(G.teach){if(!G.teach.until||performance.now()>G.teach.until)return;const cmd=G.teach.cmd;G.teach=null;$('#heard').textContent=t('Heard: “{t}”',{t:alts[0]});return saveAlias(alts[0],cmd);}
-  const busy=speaking||('speechSynthesis' in window&&speechSynthesis.speaking)||performance.now()-lastSpeakEnd<350;
+  const busy=speaking||TTS.speaking()||performance.now()-lastSpeakEnd<350;
   for(const tx of alts){const cmd=parse(tx);if(!cmd)continue;
     if(busy){const words=tx.split(/\s+/).length;if(words>3)continue;if(narrEcho(tx))continue;}
     if(srEcho(tx))continue;
@@ -2667,7 +2732,7 @@ function saveAlias(word,cmd){const w=norm(word).trim();if(!w)return say(t('I did
 function openWords(){renderWords();show('words',t('Custom voice words. Pick a command, then press say my word now, or type a word and save it. You have {n} custom words.',{n:Object.keys(ALIAS).length}));}
 function teachWord(){const cmd=$('#wCmd').value; if(!S.mic||!SR){say(t('Voice commands are off, so type your word and press save.'),{log:false});return;}
   G.teach={cmd,until:0}; say(t('After the beep, say your word for {c}.',{c:WNAMES[LANG][cmd]}),{log:false});
-  const wait=()=>{if(!G.teach)return;if(speaking||('speechSynthesis' in window&&speechSynthesis.speaking)){setTimeout(wait,200);return;}setTimeout(()=>{if(!G.teach)return;sfx(ping,0,0.5,0);G.teach.until=performance.now()+6000;},400);};setTimeout(wait,300);
+  const wait=()=>{if(!G.teach)return;if(speaking||TTS.speaking()){setTimeout(wait,200);return;}setTimeout(()=>{if(!G.teach)return;sfx(ping,0,0.5,0);G.teach.until=performance.now()+6000;},400);};setTimeout(wait,300);
   setTimeout(()=>{if(G.teach&&G.teach.until&&performance.now()>G.teach.until){G.teach=null;say(t('I did not hear anything. Try again.'),{log:false});}},12000);}
 function spokenDigits(str){const U={zero:0,oh:0,o:0,one:1,won:1,two:2,to:2,too:2,three:3,tree:3,free:3,four:4,for:4,fore:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9};
   const TEEN={ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
@@ -2927,19 +2992,22 @@ function openSetup(){
 function syncChoices(){
   $$('.choice').forEach(b=>{const k=b.dataset.set,v=b.dataset.val;let cur;
     if(k==='voice')cur=S.voice?'1':'0'; else if(k==='narr')cur=S.vis?'vis':S.narr?'1':'0'; else if(k==='scares')cur=S.scares?'1':'0';
-    else if(k==='music')cur=String(S.music); else if(k==='fx')cur=String(S.fx); else if(k==='diff')cur=S.diff; else if(k==='brain')cur=S.brain; else if(k==='gfx')cur=S.gfx; else if(k==='hard')cur=S.hard?'1':'0'; else if(k==='vvol')cur=String(S.vvol); else if(k==='duck')cur=S.duck?'1':'0'; else if(k==='lang')cur=LANG;
+    else if(k==='music')cur=String(S.music); else if(k==='fx')cur=String(S.fx); else if(k==='diff')cur=S.diff; else if(k==='brain')cur=S.brain; else if(k==='kok')cur=S.kok?'1':'0'; else if(k==='gfx')cur=S.gfx; else if(k==='hard')cur=S.hard?'1':'0'; else if(k==='vvol')cur=String(S.vvol); else if(k==='duck')cur=S.duck?'1':'0'; else if(k==='lang')cur=LANG;
     b.setAttribute('aria-pressed',String(cur===v));});
   $('#rateVal').textContent=S.rate;
+  kokUI();
 }
 function applySetting(k,v,quiet){
   let msg='';
   if(k==='lang'){LANG=v==='pt'?'pt':'en';lsSet('br_lang',LANG);applyLang();msg=t('English selected.');}
   if(k==='voice'){S.voice=v==='1';lsSet('br_voice',S.voice);setMic(S.voice,true);msg=t(S.voice?(SR?'Voice commands on.':'Voice commands are not supported in this browser.'):'Buttons only. Microphone off.');}
-  if(k==='narr'){S.vis=v==='vis';lsSet('br_vis',S.vis);document.body.classList.toggle('vis',S.vis);S.narr=v==='1';lsSet('br_narr',S.narr);live.setAttribute('aria-live',S.narr?'off':'assertive');if(!S.narr&&'speechSynthesis' in window)speechSynthesis.cancel();msg=S.vis?t('Visual mode. Narration off. The story shows under the picture.'):t(S.narr?'Spoken narration on.':'Screen reader mode. Narration off.');}
+  if(k==='narr'){S.vis=v==='vis';lsSet('br_vis',S.vis);document.body.classList.toggle('vis',S.vis);S.narr=v==='1';lsSet('br_narr',S.narr);live.setAttribute('aria-live',S.narr?'off':'assertive');if(!S.narr)TTS.cancel();msg=S.vis?t('Visual mode. Narration off. The story shows under the picture.'):t(S.narr?'Spoken narration on.':'Screen reader mode. Narration off.');}
   if(k==='music'){S.music=+v;lsSet('br_musicv',S.music);if(A.ctx)A.music.gain.setTargetAtTime(S.music,now(),0.2);msg=t('Music volume {v}.',{v:t({0:'off',0.4:'low',0.7:'medium',1:'high'}[S.music])});}
   if(k==='fx'){S.fx=+v;lsSet('br_fx',S.fx);if(A.ctx)A.fx.gain.setTargetAtTime(S.fx,now(),0.1);msg=t('Sound effects {v}.',{v:t({0.5:'low',0.75:'medium',1:'high'}[S.fx])});sfx(pickup);}
   if(k==='scares'){S.scares=v==='1';lsSet('br_scares',S.scares);msg=t(S.scares?'Jump scares on. Good luck.':'Jump scares off.');}
   if(k==='diff'){S.diff=v;lsSet('br_diff',v);msg=t('Difficulty: {d}.',{d:DL()});}
+  if(k==='kok'){if(v==='1'&&!KOK.installed){msg=t('Download the Kokoro voice first, with the button below. It is about 150 megabytes, one time.');}
+    else{S.kok=v==='1';lsSet('br_kok',S.kok);if(S.kok)KOK.prepare();else KOK.cancel();msg=t(S.kok?'Kokoro narrator on.':'System voice on.');}}
   if(k==='brain'){S.brain=['classic','smart','ml'].includes(v)?v:'classic';lsSet('br_brain',S.brain);msg=t({classic:'Monster brain: Classic. The monsters you know.',smart:'Monster brain: Smart. They only know where they last heard you. They search, call each other, and learn your habits.',ml:'Monster brain: Learned. A brain that taught itself to hunt. Good luck.'}[S.brain]);}
   if(k==='vvol'){S.vvol=+v;lsSet('br_vvol',S.vvol);msg=t('Narrator volume {v}.',{v:t({0.6:'low',0.8:'medium',1:'high'}[S.vvol])});}
   if(k==='duck'){S.duck=v==='1';lsSet('br_duck',S.duck);msg=t(S.duck?'The music will get quieter while the narrator speaks.':'The music stays at the same volume while the narrator speaks.');}
@@ -4769,6 +4837,10 @@ $('#jkNext').addEventListener('click',jukeNext);
 $('#jkBack').addEventListener('click',()=>{jukeStop(true);showMain();});
 $('#mLevels').addEventListener('click',()=>run('levels'));
 $('#openWords').addEventListener('click',openWords);
+$('#kokDl').addEventListener('click',()=>KOK.install());
+$('#kokDel').addEventListener('click',()=>KOK.drop());
+$('#kokPreview').addEventListener('click',kokPreview);
+$('#kokVoice').addEventListener('change',e=>{const l=LANG==='pt'?'pt':'en';S.kv={...(S.kv||{}),[l]:e.target.value};lsSet('br_kv',S.kv);KOK.prepare();setTimeout(kokPreview,150);});
 if(!ICS()){$('#cloudSave').hidden=true;$('#cloudLoad').hidden=true;}
 $('#cloudSave').addEventListener('click',()=>cloudBackup(true));
 $('#cloudLoad').addEventListener('click',()=>{if(window.confirm(t('Replace your progress on this phone with the iCloud backup?')))cloudRestore(false);});

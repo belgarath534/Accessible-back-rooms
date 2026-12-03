@@ -64,6 +64,9 @@ jobs:
         if: inputs.what != 'game-center-only'
         with:
           node-version: 20
+      - name: Kokoro voice engine for iPhone
+        if: inputs.what != 'game-center-only'
+        run: bash native/kokoro/ios/fetch-frameworks.sh
       - name: Install and sync
         if: inputs.what != 'game-center-only'
         run: |
