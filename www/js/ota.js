@@ -29,8 +29,9 @@ async function check(){
     let b=(list.bundles||[]).find(x=>x.version===L.version&&x.status!=='error');
     if(!b)b=await U.download({url:BASE+'ota/latest.json',version:L.version,
       manifest:L.manifest.map(f=>({file_name:f.f,file_hash:f.h,download_url:BASE+f.f.split('/').map(encodeURIComponent).join('/')}))});
+    console.log('[ota] downloaded '+L.version+' ('+b.id+'), starts next time');
     await U.next({id:b.id});                                        // starts next time the app opens
-  }catch(e){}
+  }catch(e){try{console.log('[ota] failed: '+((e&&e.message)||e));}catch(x){}}
 }
 setTimeout(check,8000);
 })();
