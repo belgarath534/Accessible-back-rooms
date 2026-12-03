@@ -10,7 +10,7 @@ on:
       job:
         description: What to run
         type: choice
-        options: [game-center-create, game-center-attach]
+        options: [game-center-create, game-center-attach, testflight-feedback]
         default: game-center-create
       version:
         description: Version for game-center-attach (made if it does not exist yet)
@@ -52,4 +52,11 @@ jobs:
           case "${{ inputs.job }}" in
             game-center-create) python -u create.py ;;
             game-center-attach) python -u attach_version.py ;;
+            testflight-feedback) cd .. && python -u testflight/feedback.py ;;
           esac
+      - uses: actions/upload-artifact@v4
+        if: inputs.job == 'testflight-feedback'
+        with:
+          name: testflight-feedback
+          path: tools/feedback/
+          if-no-files-found: ignore
