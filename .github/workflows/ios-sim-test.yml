@@ -1,0 +1,63 @@
+# Builds the app for the iPhone simulator, opens it, and collects any crash report.
+name: iOS simulator test
+
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Build configuration
+        type: choice
+        options: [Release, Debug]
+        default: Release
+
+jobs:
+  sim:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|_rc|release_candidate' | sort -V | tail -1)
+          sudo xcode-select -s "$X"; xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kokoro voice engine
+        run: bash native/kokoro/ios/fetch-frameworks.sh
+      - name: Install and sync
+        run: |
+          npm install --legacy-peer-deps
+          npx cap sync ios
+      - name: Build for the simulator
+        run: |
+          xcodebuild build -workspace ios/App/App.xcworkspace -scheme App -configuration ${{ inputs.config }} \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO | tee "$RUNNER_TEMP/build.log" | grep -E "error:|BUILD" || true
+          APP=$(find "$RUNNER_TEMP/dd/Build/Products" -maxdepth 2 -name 'App.app' | head -1)
+          test -n "$APP" || { tail -60 "$RUNNER_TEMP/build.log"; exit 1; }
+          echo "APP=$APP" >> $GITHUB_ENV
+          echo "Frameworks inside the app:"; ls "$APP/Frameworks" || true
+          otool -L "$APP/App" | head -40
+          for f in "$APP"/Frameworks/*.framework; do n=$(basename "$f" .framework); echo "== $n"; otool -L "$f/$n" | grep -v '/usr/lib\|/System/' ; done
+      - name: Open the app in a simulator
+        run: |
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']))")
+          echo "Simulator $DEV"
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl install "$DEV" "$APP"
+          BID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          (xcrun simctl launch --console-pty "$DEV" "$BID" > "$RUNNER_TEMP/console.log" 2>&1 &) 
+          sleep 40
+          echo "===== still running?"; xcrun simctl spawn "$DEV" launchctl list | grep -i "$BID" || echo "NOT RUNNING (crashed or quit)"
+          echo "===== console"; tail -150 "$RUNNER_TEMP/console.log"
+          echo "===== system log"; xcrun simctl spawn "$DEV" log show --last 3m --style compact --predicate 'process == "App" AND (messageType == error OR messageType == fault OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "dyld" OR eventMessage CONTAINS[c] "exception")' | tail -120 || true
+          mkdir -p "$RUNNER_TEMP/crash"
+          find ~/Library/Logs/DiagnosticReports -newer "$RUNNER_TEMP/build.log" -name '*.ips' -exec cp {} "$RUNNER_TEMP/crash/" \; || true
+          for f in "$RUNNER_TEMP"/crash/*.ips; do [ -f "$f" ] || continue; echo "===== CRASH $f"; head -c 20000 "$f"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sim-test
+          path: ${{ runner.temp }}/crash/
+          if-no-files-found: ignore
