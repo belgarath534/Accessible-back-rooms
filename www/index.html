@@ -87,7 +87,7 @@ body.vis .memB.m0{background:#7a1414;border-color:#ff5a5a;color:#fff} body.vis .
 #heard{color:var(--muted);min-height:1.5em;font-size:.95rem}
 #log{background:var(--panel);border:2px solid var(--border);border-radius:12px;padding:10px 14px;max-height:240px;overflow:auto}
 #log{margin:0;padding-left:2em}
-select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px solid var(--border);background:var(--panel);color:inherit;width:100%;box-sizing:border-box;margin:.3em 0 1em}
+select,input[type=text],textarea{font:inherit;padding:.6em;border-radius:10px;border:2px solid var(--border);background:var(--panel);color:inherit;width:100%;box-sizing:border-box;margin:.3em 0 1em}
 #log li{margin:.4em 0}
 #log li:first-child{color:var(--accent)}
 .credits p{margin:.6em 0}
@@ -1142,7 +1142,7 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
 <script src="js/mlweights.js"></script>
 <script>
 "use strict";
-const VERSION='1.7.1';
+const VERSION='1.7.2';
 // Player feedback: sent to the developer's email through Formspree, like Night Watch and Dungeon Descent.
 const FEEDBACK_URL='https://formspree.io/f/mkjnkenn';
 function fbDevice(){const C=window.Capacitor,plat=C&&C.getPlatform?C.getPlatform():'web',ua=navigator.userAgent;
