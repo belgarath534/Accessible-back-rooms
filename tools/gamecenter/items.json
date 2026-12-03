@@ -2,7 +2,7 @@
  "achievements": [
   {
    "id": "br_first",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "First Steps",
@@ -15,7 +15,7 @@
   },
   {
    "id": "br_untouchable",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Untouchable",
@@ -28,7 +28,7 @@
   },
   {
    "id": "br_shocked",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Live Wire",
@@ -41,7 +41,7 @@
   },
   {
    "id": "br_party",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Party Pooper",
@@ -54,7 +54,7 @@
   },
   {
    "id": "br_swim",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Sea Legs",
@@ -67,7 +67,7 @@
   },
   {
    "id": "br_escape",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Escapee",
@@ -80,7 +80,7 @@
   },
   {
    "id": "br_nightmare",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Nightmare Survivor",
@@ -93,7 +93,7 @@
   },
   {
    "id": "br_thirst",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Dry Mouth",
@@ -106,7 +106,7 @@
   },
   {
    "id": "br_speed",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Speedrunner",
@@ -119,7 +119,7 @@
   },
   {
    "id": "br_archivist",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Archivist",
@@ -132,7 +132,7 @@
   },
   {
    "id": "br_marcus",
-   "points": 20,
+   "points": 10,
    "hidden": true,
    "en": {
     "name": "Not Alone",
@@ -145,7 +145,7 @@
   },
   {
    "id": "br_hider",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Hold Your Breath",
@@ -158,7 +158,7 @@
   },
   {
    "id": "br_boom",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Fireworks",
@@ -171,7 +171,7 @@
   },
   {
    "id": "br_friend",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Faceless Friend",
@@ -184,7 +184,7 @@
   },
   {
    "id": "br_mapper",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Cartographer",
@@ -197,7 +197,7 @@
   },
   {
    "id": "br_lookback",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Do Not Look Back",
@@ -210,7 +210,7 @@
   },
   {
    "id": "br_deep10",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Going Deeper",
@@ -223,7 +223,7 @@
   },
   {
    "id": "br_tutorial",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Graduate",
@@ -236,7 +236,7 @@
   },
   {
    "id": "br_hideseek",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Hide and Seek",
@@ -249,7 +249,7 @@
   },
   {
    "id": "br_office",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Wrong Number",
@@ -262,7 +262,7 @@
   },
   {
    "id": "br_suburbs",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Nobody Home",
@@ -275,7 +275,7 @@
   },
   {
    "id": "br_city",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Rush Hour",
@@ -288,7 +288,7 @@
   },
   {
    "id": "br_library",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Quiet Please",
@@ -301,7 +301,7 @@
   },
   {
    "id": "br_carnival",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Last Ride",
@@ -314,7 +314,7 @@
   },
   {
    "id": "br_extra20",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Beyond the Story",
@@ -327,7 +327,7 @@
   },
   {
    "id": "br_extra50",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "There Is No Bottom",
@@ -340,7 +340,7 @@
   },
   {
    "id": "br_puzzle",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Electrician",
@@ -353,7 +353,7 @@
   },
   {
    "id": "br_trapper",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Trapper",
@@ -366,7 +366,7 @@
   },
   {
    "id": "br_ironwill",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Iron Will",
@@ -379,7 +379,7 @@
   },
   {
    "id": "br_ngplus",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Again and Again",
@@ -392,7 +392,7 @@
   },
   {
    "id": "br_company",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Good Company",
@@ -405,7 +405,7 @@
   },
   {
    "id": "br_journal",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Collector",
@@ -418,7 +418,7 @@
   },
   {
    "id": "br_host",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Not Home Yet",
@@ -431,7 +431,7 @@
   },
   {
    "id": "br_bday",
-   "points": 20,
+   "points": 10,
    "hidden": true,
    "en": {
     "name": "Happy Birthday, Leo",
@@ -444,7 +444,7 @@
   },
   {
    "id": "br_candy",
-   "points": 20,
+   "points": 10,
    "hidden": true,
    "en": {
     "name": "Sweet Tooth",
@@ -457,7 +457,7 @@
   },
   {
    "id": "br_passedby",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "It Passed Right By",
@@ -470,7 +470,7 @@
   },
   {
    "id": "br_school",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Skipping Class",
@@ -483,7 +483,7 @@
   },
   {
    "id": "br_mall",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Closing Time",
@@ -496,7 +496,7 @@
   },
   {
    "id": "br_metro",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Mind the Gap",
@@ -509,7 +509,7 @@
   },
   {
    "id": "br_motion",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "That’s All, Folks",
@@ -522,7 +522,7 @@
   },
   {
    "id": "br_servers",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Logged Out",
@@ -535,7 +535,7 @@
   },
   {
    "id": "br_hospital",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Discharged",
@@ -548,7 +548,7 @@
   },
   {
    "id": "br_hotel",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Checked Out",
@@ -561,7 +561,7 @@
   },
   {
    "id": "br_frozen",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Cold Feet",
@@ -574,7 +574,7 @@
   },
   {
    "id": "br_daily",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Daily Visitor",
@@ -587,7 +587,7 @@
   },
   {
    "id": "br_daily7",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Seven Days",
@@ -600,7 +600,7 @@
   },
   {
    "id": "br_bestiary",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Monster Hunter",
@@ -613,7 +613,7 @@
   },
   {
    "id": "br_trader",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Haggler",
@@ -626,7 +626,7 @@
   },
   {
    "id": "br_deep25",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "No Way Out",
@@ -639,7 +639,7 @@
   },
   {
    "id": "br_hunt1",
-   "points": 13,
+   "points": 5,
    "hidden": false,
    "en": {
     "name": "Turnabout",
@@ -652,7 +652,7 @@
   },
   {
    "id": "br_huntall",
-   "points": 40,
+   "points": 25,
    "hidden": false,
    "en": {
     "name": "Apex",
@@ -665,7 +665,7 @@
   },
   {
    "id": "br_hunt10",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Predator",
@@ -678,7 +678,7 @@
   },
   {
    "id": "br_huntquiet",
-   "points": 13,
+   "points": 10,
    "hidden": false,
    "en": {
     "name": "Not a Sound",
@@ -713,6 +713,19 @@
    "pt": {
     "name": "Não Fui Eu",
     "desc": "Escape de um nível com o Eco sem ser pego."
+   }
+  },
+  {
+   "id": "br_mbm",
+   "points": 10,
+   "hidden": false,
+   "en": {
+    "name": "Statue",
+    "desc": "Get past the Music Box Man without moving in the silence even once."
+   },
+   "pt": {
+    "name": "Estátua",
+    "desc": "Passe pelo Homem da Caixinha de Música sem se mexer no silêncio nem uma vez."
    }
   }
  ],
