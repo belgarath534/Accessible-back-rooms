@@ -8,8 +8,14 @@ from create import call
 
 app_id = call("GET", f"/apps?filter[bundleId]={create.BUNDLE_ID}")["data"][0]["id"]
 os.makedirs("feedback", exist_ok=True)
+bs = call("GET", f"/builds?filter[app]={app_id}&sort=-uploadedDate&limit=4")["data"]
+print("Newest builds:", [(b["attributes"]["version"], b["attributes"]["processingState"]) for b in bs])
 for kind in ("betaFeedbackCrashSubmissions", "betaFeedbackScreenshotSubmissions"):
-    r = call("GET", f"/apps/{app_id}/{kind}?sort=-createdDate&limit=5&include=build", ok=(200, 404))
+    try:
+        r = call("GET", f"/apps/{app_id}/{kind}?sort=-createdDate&limit=5&include=build")
+    except Exception as e:
+        print(kind, "->", e)
+        r = {}
     builds = {b["id"]: b["attributes"].get("version") for b in r.get("included", []) if b["type"] == "builds"}
     print(f"===== {kind}: {len(r.get('data', []))}")
     for s in r.get("data", []):
