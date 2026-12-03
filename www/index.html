@@ -213,6 +213,7 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
       <button class="choice" data-set="khq" data-val="0"><span data-l="en">Smaller, radio-like</span><span data-l="pt">Menor, tipo rádio</span></button><button class="choice" data-set="khq" data-val="1"><span data-l="en">High quality</span><span data-l="pt">Alta qualidade</span></button></div></div>
     <div class="kokRow" hidden><label for="kokVoice"><span data-l="en">Kokoro voice</span><span data-l="pt">Voz do Kokoro</span></label><select id="kokVoice"></select>
       <label for="kokSpeed"><span data-l="en">Kokoro speed</span><span data-l="pt">Velocidade do Kokoro</span></label><input type="range" id="kokSpeed" min="0.5" max="2" step="0.1" value="1">
+      <label for="kokVol"><span data-l="en">Kokoro volume</span><span data-l="pt">Volume do Kokoro</span></label><input type="range" id="kokVol" min="10" max="200" step="10" value="100">
       <div class="stack"><button id="kokPreview"><span data-l="en">Hear this voice</span><span data-l="pt">Ouvir esta voz</span></button>
       <button id="kokDl"><span data-l="en">Download the Kokoro voice, smaller: about 150 megabytes, a gritty, radio-like sound</span><span data-l="pt">Baixar a voz Kokoro, menor: cerca de 150 megabytes, som áspero, de rádio</span></button>
       <button id="kokDlHq"><span data-l="en">Download the Kokoro voice, high quality: about 370 megabytes, a clearer sound</span><span data-l="pt">Baixar a voz Kokoro, alta qualidade: cerca de 370 megabytes, som mais limpo</span></button>
@@ -1736,7 +1737,7 @@ function applyLang(){
 
 /* ============================== settings ============================== */
 const S={ voice:lsGet('br_voice',true), narr:lsGet('br_narr',true), vis:lsGet('br_vis',false), rate:lsGet('br_rate',1.1), music:lsGet('br_musicv',0.7),
-  fx:lsGet('br_fx',1), scares:lsGet('br_scares',true), gfx:lsGet('br_gfx','3d'), hard:false, vvol:lsGet('br_vvol',1), duck:lsGet('br_duck',true), diff:lsGet('br_diff','normal'), brain:lsGet('br_brain','classic'), kok:lsGet('br_kok',false), ksp:lsGet('br_ksp',1), khq:lsGet('br_khq',false), kv:lsGet('br_kv',{en:'bm_lewis',pt:'pf_dora'}), mic:false };
+  fx:lsGet('br_fx',1), scares:lsGet('br_scares',true), gfx:lsGet('br_gfx','3d'), hard:false, vvol:lsGet('br_vvol',1), duck:lsGet('br_duck',true), diff:lsGet('br_diff','normal'), brain:lsGet('br_brain','classic'), kok:lsGet('br_kok',false), ksp:lsGet('br_ksp',1), kvol:lsGet('br_kvol',1), khq:lsGet('br_khq',false), kv:lsGet('br_kv',{en:'bm_lewis',pt:'pf_dora'}), mic:false };
 const DIFFS={
   easy:{label:'Easy',drain:0.5,hit:18,scare:5,water:2,chase:0.7,idle:15000,sense:-1,moth:3},
   normal:{label:'Normal',drain:0.8,hit:25,scare:10,water:0,chase:1,idle:10000,sense:0,moth:5},
@@ -2595,7 +2596,7 @@ const KOK=(function(){
   K.on=()=>K.available&&K.installed&&!!S.kok;
   K.busy=()=>K.pending.size>0;
   K.speak=u=>{if(!K.on())return false;const id=K.id++;K.pending.set(id,u);const v=K.voiceFor(u);
-    P.speak({id,text:u.text,sid:v[1],lang:lang(),british:/^b/.test(v[0]),hq:!!S.khq,speed:Math.max(0.5,Math.min(2,(S.ksp||1)*(u.rate||S.rate)/(S.rate||1))),volume:u.volume??1})
+    P.speak({id,text:u.text,sid:v[1],lang:lang(),british:/^b/.test(v[0]),hq:!!S.khq,speed:Math.max(0.5,Math.min(2,(S.ksp||1)*(u.rate||S.rate)/(S.rate||1))),volume:Math.max(0,Math.min(2,(u.volume??1)*(S.kvol??1)))})
       .catch(()=>{K.pending.delete(id);try{speechSynthesis.speak(u);}catch(e){}});return true;};
   K.cancel=()=>{if(!P)return;K.pending.clear();P.stop().catch(()=>{});};
   K.prepare=()=>{if(K.on()){const v=main();P.prepare({lang:lang(),british:/^b/.test(v[0]),hq:!!S.khq}).catch(()=>{});}};
@@ -2618,7 +2619,7 @@ const TTS={speak(u){if(KOK.speak(u))return;speechSynthesis.speak(u);},cancel(){K
 function kokUI(){const rows=$$('.kokRow');rows.forEach(r=>r.hidden=!KOK.available);if(!KOK.available)return;
   const l=LANG==='pt'?'pt':'en',sel=$('#kokVoice');if(!sel)return;const cur=(S.kv||{})[l];
   sel.innerHTML=KOK.V[l].map(v=>'<option value="'+v[0]+'"'+(v[0]===cur?' selected':'')+'>'+v[2]+', '+(l==='pt'?'voz '+v[3]:v[3])+'</option>').join('');
-  sel.disabled=!KOK.installed;const sp=$('#kokSpeed');if(sp){sp.disabled=!KOK.installed;sp.value=S.ksp||1;sp.setAttribute('aria-valuetext',(S.ksp||1).toFixed(1)+'x');}$('#kokPreview').hidden=!KOK.installed;$('#kokDel').hidden=!KOK.installed;
+  sel.disabled=!KOK.installed;const sp=$('#kokSpeed');if(sp){sp.disabled=!KOK.installed;sp.value=S.ksp||1;sp.setAttribute('aria-valuetext',(S.ksp||1).toFixed(1)+'x');}const kv=$('#kokVol');if(kv){kv.disabled=!KOK.installed;kv.value=Math.round((S.kvol??1)*100);kv.setAttribute('aria-valuetext',Math.round((S.kvol??1)*100)+'%');}$('#kokPreview').hidden=!KOK.installed;$('#kokDel').hidden=!KOK.installed;
   $('#kokDl').hidden=KOK.small;$('#kokDlHq').hidden=KOK.hq;$('#khqRow').hidden=!(KOK.small&&KOK.hq);
   if(!KOK.downloading){$('#kokDl').innerHTML='<span data-l="en">Download the Kokoro voice, smaller: about 150 megabytes, a gritty, radio-like sound</span><span data-l="pt">Baixar a voz Kokoro, menor: cerca de 150 megabytes, som áspero, de rádio</span>';
     $('#kokDlHq').innerHTML='<span data-l="en">Download the Kokoro voice, high quality: about 370 megabytes, a clearer sound</span><span data-l="pt">Baixar a voz Kokoro, alta qualidade: cerca de 370 megabytes, som mais limpo</span>';}}
@@ -4851,6 +4852,8 @@ $('#kokDlHq').addEventListener('click',()=>KOK.install('hq'));
 $('#kokDel').addEventListener('click',()=>KOK.drop());
 $('#kokPreview').addEventListener('click',kokPreview);
 $('#kokSpeed').addEventListener('input',e=>{S.ksp=+(+e.target.value).toFixed(1);lsSet('br_ksp',S.ksp);e.target.setAttribute('aria-valuetext',S.ksp.toFixed(1)+'x');});
+$('#kokVol').addEventListener('input',e=>{S.kvol=Math.round(+e.target.value)/100;lsSet('br_kvol',S.kvol);e.target.setAttribute('aria-valuetext',Math.round(S.kvol*100)+'%');});
+$('#kokVol').addEventListener('change',()=>{clearTimeout(KOK.spT);KOK.spT=setTimeout(kokPreview,400);});
 $('#kokSpeed').addEventListener('change',()=>{clearTimeout(KOK.spT);KOK.spT=setTimeout(kokPreview,400);});
 $('#kokVoice').addEventListener('change',e=>{const l=LANG==='pt'?'pt':'en';S.kv={...(S.kv||{}),[l]:e.target.value};lsSet('br_kv',S.kv);KOK.prepare();setTimeout(kokPreview,150);});
 if(!ICS()){$('#cloudSave').hidden=true;$('#cloudLoad').hidden=true;}

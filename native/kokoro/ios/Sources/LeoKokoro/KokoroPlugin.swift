@@ -245,7 +245,10 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
             next()
             return
         }
-        player.volume = max(0, min(1, item["volume"] as? Float ?? 1))
+        // up to 2x: above 1 the samples themselves are made louder (kept from clipping)
+        let vol = max(0, min(2, item["volume"] as? Float ?? 1))
+        player.volume = min(1, vol)
+        let gain = max(1, vol)
         let sid = item["sid"] as? Int ?? 27
         let speed = max(0.5, min(2.0, item["speed"] as? Float ?? 1))
         let audio = t.generate(text: text, sid: sid, speed: speed)
@@ -260,7 +263,7 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
         buf.frameLength = AVAudioFrameCount(n)
         let samples = audio.samples
         if let ch = buf.floatChannelData?[0] {
-            for i in 0..<n { ch[i] = samples[i] }
+            for i in 0..<n { ch[i] = max(-1, min(1, samples[i] * gain)) }
         }
         notifyListeners("start", data: ["id": id])
         player.scheduleBuffer(buf, completionCallbackType: .dataPlayedBack) { [weak self] _ in
