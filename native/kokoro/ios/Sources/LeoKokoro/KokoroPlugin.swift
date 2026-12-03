@@ -37,12 +37,17 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
         try? d.setResourceValues(values)
         return d
     }()
-    private var readyFile: URL { dir.appendingPathComponent("ready.json") }
-    private var installed: Bool { FileManager.default.fileExists(atPath: readyFile.path) }
+    // two versions of the voice: "small" (model.int8.onnx, about 150 MB) and "hq" (model.onnx, about 370 MB)
+    private func readyFile(_ q: String) -> URL { dir.appendingPathComponent("ready-\(q).json") }
+    private func has(_ q: String) -> Bool {
+        if FileManager.default.fileExists(atPath: readyFile(q).path) { return true }
+        return q == "small" && FileManager.default.fileExists(atPath: dir.appendingPathComponent("ready.json").path)
+    }
+    private var installed: Bool { has("small") || has("hq") }
     private var installing = false
 
     @objc func status(_ call: CAPPluginCall) {
-        call.resolve(["installed": installed, "installing": installing])
+        call.resolve(["installed": installed, "small": has("small"), "hq": has("hq"), "installing": installing])
     }
 
     @objc func remove(_ call: CAPPluginCall) {
@@ -60,6 +65,7 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
         guard let base = call.getString("url"), let manifestURL = URL(string: base + "manifest.json") else {
             call.reject("missing url"); return
         }
+        let quality = call.getString("quality") == "hq" ? "hq" : "small"
         if installing { call.reject("already downloading"); return }
         installing = true
         Task {
@@ -107,8 +113,8 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
                     try? FileManager.default.removeItem(at: dest)
                     try FileManager.default.moveItem(at: tmp, to: dest)
                 }
-                try Data("{\"model\":\"kokoro-int8-multi-lang-v1_0\"}".utf8).write(to: self.readyFile)
-                call.resolve(["installed": true])
+                try Data("{}".utf8).write(to: self.readyFile(quality))
+                call.resolve(["installed": true, quality: true])
             } catch {
                 call.reject(error.localizedDescription)
             }
@@ -145,22 +151,24 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
     private var format: AVAudioFormat?
 
     // one engine at a time (the model is big): English needs its word list, Portuguese uses pt-br rules
-    private func engineFor(lang: String, british: Bool) -> SherpaOnnxOfflineTtsWrapper? {
+    private func engineFor(lang: String, british: Bool, hq: Bool) -> SherpaOnnxOfflineTtsWrapper? {
+        let useHQ = (hq && has("hq")) || !has("small")
+        let modelFile = useHQ ? "model.onnx" : "model.int8.onnx"
         let key = lang == "pt" ? "pt" : (british ? "en-gb" : "en-us")
-        if key == ttsKey, let t = tts { return t }
+        if key + modelFile == ttsKey, let t = tts { return t }
         tts = nil
         let d = dir.path
         let lexicon = key == "pt" ? "" : "\(d)/lexicon-\(key == "en-gb" ? "gb" : "us")-en.txt"
         let langCode = key == "pt" ? "pt-br" : (key == "en-gb" ? "en" : "en-us")
         let kokoro = sherpaOnnxOfflineTtsKokoroModelConfig(
-            model: "\(d)/model.int8.onnx", voices: "\(d)/voices.bin", tokens: "\(d)/tokens.txt",
+            model: "\(d)/\(modelFile)", voices: "\(d)/voices.bin", tokens: "\(d)/tokens.txt",
             dataDir: "\(d)/espeak-ng-data", lexicon: lexicon, lang: langCode)
         let model = sherpaOnnxOfflineTtsModelConfig(kokoro: kokoro, numThreads: 2, debug: 0)
         var config = sherpaOnnxOfflineTtsConfig(model: model, maxNumSentences: 1)
         let t = SherpaOnnxOfflineTtsWrapper(config: &config)
         guard t.tts != nil else { return nil }
         tts = t
-        ttsKey = key
+        ttsKey = key + modelFile
         return t
     }
 
@@ -184,9 +192,10 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func prepare(_ call: CAPPluginCall) {
         let lang = call.getString("lang") ?? "en"
         let british = call.getBool("british") ?? false
+        let hq = call.getBool("hq") ?? false
         work.async {
             guard self.installed else { call.reject("not installed"); return }
-            let ok = self.engineFor(lang: lang, british: british) != nil
+            let ok = self.engineFor(lang: lang, british: british, hq: hq) != nil
             ok ? call.resolve() : call.reject("could not start the voice")
         }
     }
@@ -199,6 +208,7 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
             "sid": call.getInt("sid") ?? 27,
             "lang": call.getString("lang") ?? "en",
             "british": call.getBool("british") ?? false,
+            "hq": call.getBool("hq") ?? false,
             "speed": call.getFloat("speed") ?? 1.0,
             "volume": call.getFloat("volume") ?? 1.0
         ]
@@ -228,7 +238,7 @@ public class KokoroPlugin: CAPPlugin, CAPBridgedPlugin {
         let myEpoch = epoch
         let id = item["id"] as? Int ?? 0
         let text = (item["text"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, let t = engineFor(lang: item["lang"] as? String ?? "en", british: item["british"] as? Bool ?? false),
+        guard !text.isEmpty, let t = engineFor(lang: item["lang"] as? String ?? "en", british: item["british"] as? Bool ?? false, hq: item["hq"] as? Bool ?? false),
               startAudio(sampleRate: t.sampleRate) else {
             busy = false
             notifyListeners("end", data: ["id": id, "failed": true])
