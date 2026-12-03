@@ -26,7 +26,7 @@ on:
 
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 90
     env:
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -55,7 +55,9 @@ jobs:
       - name: Pick the newest Xcode
         if: inputs.what != 'game-center-only'
         run: |
-          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          echo "Xcode versions on this Mac:"; ls -d /Applications/Xcode_*.app
+          # newest finished Xcode (no betas): Apple wants the newest SDK
+          X=$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|_rc|release_candidate' | sort -V | tail -1)
           sudo xcode-select -s "$X"
           xcodebuild -version
       - uses: actions/setup-node@v4
