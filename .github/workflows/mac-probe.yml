@@ -1,0 +1,16 @@
+# Lists the Xcode versions on GitHub's Mac machines (to pick the build machine).
+name: Mac probe
+on: workflow_dispatch
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, xcode-27, macos-latest]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "Machine: ${{ matrix.mac }}"; sw_vers
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version
