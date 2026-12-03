@@ -49,9 +49,10 @@ jobs:
       - name: Open the app in a simulator
         timeout-minutes: 15
         run: |
+          to(){ perl -e 'alarm shift; exec @ARGV' "$@"; }
           DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']))")
           echo "Simulator $DEV"
-          xcrun simctl boot "$DEV"; timeout 300 xcrun simctl bootstatus "$DEV" -b || true
+          xcrun simctl boot "$DEV"; to 300 xcrun simctl bootstatus "$DEV" -b || true
           xcrun simctl install "$DEV" "$APP"
           BID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
           (xcrun simctl launch --console-pty "$DEV" "$BID" > "$RUNNER_TEMP/console.log" 2>&1 &) 
@@ -59,7 +60,7 @@ jobs:
           if [ "${{ inputs.ota_wait }}" != "0" ]; then
             sleep ${{ inputs.ota_wait }}
             echo "===== live update log (first run)"; grep -iE 'capgo|updater|bundle|download|next|ota' "$RUNNER_TEMP/console.log" | tail -60
-            timeout 20 xcrun simctl terminate "$DEV" "$BID" || true; sleep 3
+            to 20 xcrun simctl terminate "$DEV" "$BID" || true; sleep 3
             (xcrun simctl launch --console-pty "$DEV" "$BID" > "$RUNNER_TEMP/console2.log" 2>&1 &)
             sleep 30
             echo "===== live update log (second run)"; grep -iE 'capgo|updater|bundle|version|ota' "$RUNNER_TEMP/console2.log" | tail -60
@@ -68,7 +69,7 @@ jobs:
           fi
           echo "===== still running?"; xcrun simctl spawn "$DEV" launchctl list | grep -i "$BID" || echo "NOT RUNNING (crashed or quit)"
           echo "===== console"; tail -150 "$RUNNER_TEMP/console.log"
-          echo "===== system log"; timeout 60 xcrun simctl spawn "$DEV" log show --last 3m --style compact --predicate 'process == "App" AND (messageType == error OR messageType == fault OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "dyld" OR eventMessage CONTAINS[c] "exception")' | tail -120 || true
+          echo "===== system log"; to 60 xcrun simctl spawn "$DEV" log show --last 3m --style compact --predicate 'process == "App" AND (messageType == error OR messageType == fault OR eventMessage CONTAINS[c] "crash" OR eventMessage CONTAINS[c] "dyld" OR eventMessage CONTAINS[c] "exception")' | tail -120 || true
           mkdir -p "$RUNNER_TEMP/crash"
           find ~/Library/Logs/DiagnosticReports -newer "$RUNNER_TEMP/build.log" -name '*.ips' -exec cp {} "$RUNNER_TEMP/crash/" \; || true
           for f in "$RUNNER_TEMP"/crash/*.ips; do [ -f "$f" ] || continue; echo "===== CRASH $f"; head -c 20000 "$f"; done
