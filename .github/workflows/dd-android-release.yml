@@ -39,27 +39,32 @@ jobs:
           repository: belgarath534/iOS-certificates
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           path: private-keys
-      - name: Signing key
-        run: |
-          KS=$(find private-keys -type f \( -name '*.jks' -o -name '*.keystore' \) | head -1)
-          if [ -z "$KS" ]; then echo "::error::No .jks or .keystore file in iOS-certificates"; exit 1; fi
-          cp "$KS" $RUNNER_TEMP/upload.jks
-          rm -rf private-keys
-      - name: Build signed AAB
+      - name: Signing key and build
         env:
-          CM_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
           CM_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           CM_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           CM_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          ALIASES=$(keytool -list -keystore "$CM_KEYSTORE_PATH" -storepass "$CM_KEYSTORE_PASSWORD" 2>/dev/null | grep -i "PrivateKeyEntry" | cut -d, -f1)
-          if ! echo "$ALIASES" | grep -qxF "$CM_KEY_ALIAS"; then
-            if [ "$(echo "$ALIASES" | grep -c .)" = 1 ]; then export CM_KEY_ALIAS="$ALIASES"; echo "Using the only key in the file."
-            else echo "::error::The alias secret matches no key in the file."; exit 1; fi
-          fi
+          # Every key file in iOS-certificates: use the one the saved password
+          # opens, with the saved alias (or its only key). Names only in the log.
+          PICK=""
+          while IFS= read -r KS; do
+            ALIASES=$(keytool -list -keystore "$KS" -storepass "$CM_KEYSTORE_PASSWORD" 2>/dev/null | grep -i "PrivateKeyEntry" | cut -d, -f1)
+            N=$(echo "$ALIASES" | grep -c . || true)
+            HAS=$(echo "$ALIASES" | grep -qxF "$CM_KEY_ALIAS" && echo yes || echo no)
+            echo "$(basename "$KS"): opens with the password: $([ "$N" -gt 0 ] && echo yes || echo no), keys: $N, has the saved alias: $HAS"
+            if [ -z "$PICK" ] && [ "$HAS" = yes ]; then PICK="$KS"; ALIAS="$CM_KEY_ALIAS"; fi
+            if [ -z "$PICK" ] && [ "$N" = 1 ]; then PICK_ONE="$KS"; ONE_ALIAS="$ALIASES"; fi
+          done < <(find private-keys -type f \( -name '*.jks' -o -name '*.keystore' \))
+          if [ -z "$PICK" ] && [ -n "${PICK_ONE:-}" ]; then PICK="$PICK_ONE"; ALIAS="$ONE_ALIAS"; fi
+          if [ -z "$PICK" ]; then echo "::error::No key file opens with the saved password and alias."; exit 1; fi
+          echo "Using $(basename "$PICK")"
+          cp "$PICK" "$RUNNER_TEMP/upload.jks"
+          rm -rf private-keys
+          export CM_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks" CM_KEY_ALIAS="$ALIAS"
           grep versionCode dd/android/app/build.gradle
           cd dd/android && chmod +x gradlew && ./gradlew bundleRelease
-          rm -f $RUNNER_TEMP/upload.jks
+          rm -f "$RUNNER_TEMP/upload.jks"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
