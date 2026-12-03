@@ -1,0 +1,77 @@
+# Dungeon Descent for Android (belgarath534/dungeon-descent-android), built,
+# signed and sent to Google Play from here, with the same upload key and
+# Play service account this repository already uses for Accessible Backrooms
+# (no Codemagic). Runs when pushed to the dd-android-release branch.
+name: Dungeon Descent Android release
+
+on:
+  push:
+    branches: [dd-android-release]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Dungeon Descent for Android
+        uses: actions/checkout@v4
+        with:
+          repository: belgarath534/dungeon-descent-android
+          ref: android-12.4
+          path: dd
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install and sync
+        run: |
+          cd dd
+          npm install --legacy-peer-deps
+          npx cap sync android
+      - name: Fetch the signing key from the private repository
+        uses: actions/checkout@v4
+        with:
+          repository: belgarath534/iOS-certificates
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: private-keys
+      - name: Signing key
+        run: |
+          KS=$(find private-keys -type f \( -name '*.jks' -o -name '*.keystore' \) | head -1)
+          if [ -z "$KS" ]; then echo "::error::No .jks or .keystore file in iOS-certificates"; exit 1; fi
+          cp "$KS" $RUNNER_TEMP/upload.jks
+          rm -rf private-keys
+      - name: Build signed AAB
+        env:
+          CM_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          CM_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          CM_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          CM_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ALIASES=$(keytool -list -keystore "$CM_KEYSTORE_PATH" -storepass "$CM_KEYSTORE_PASSWORD" 2>/dev/null | grep -i "PrivateKeyEntry" | cut -d, -f1)
+          if ! echo "$ALIASES" | grep -qxF "$CM_KEY_ALIAS"; then
+            if [ "$(echo "$ALIASES" | grep -c .)" = 1 ]; then export CM_KEY_ALIAS="$ALIASES"; echo "Using the only key in the file."
+            else echo "::error::The alias secret matches no key in the file."; exit 1; fi
+          fi
+          grep versionCode dd/android/app/build.gradle
+          cd dd/android && chmod +x gradlew && ./gradlew bundleRelease
+          rm -f $RUNNER_TEMP/upload.jks
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Upload to Google Play (production)
+        env:
+          GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS }}
+          PLAY_PACKAGE: com.dungeon.descent
+          RELEASE_NOTES: ${{ github.workspace }}/tools/googleplay/dd-release-notes.json
+        run: |
+          pip install --quiet pyjwt cryptography requests
+          cd tools/googleplay && python -u upload.py ../../dd/android/app/build/outputs/bundle/release/app-release.aab production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dungeon-descent-android
+          path: dd/android/app/build/outputs/bundle/release/*.aab

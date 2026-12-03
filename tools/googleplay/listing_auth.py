@@ -3,7 +3,8 @@ GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS)."""
 import json, os, sys, time
 import jwt, requests
 
-PKG = "com.accessible.backrooms"
+# The app to publish (Dungeon Descent sets PLAY_PACKAGE=com.dungeon.descent).
+PKG = os.environ.get("PLAY_PACKAGE", "com.accessible.backrooms")
 API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PKG}"
 UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PKG}"
 

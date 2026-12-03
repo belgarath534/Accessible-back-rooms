@@ -8,7 +8,7 @@ import listing_auth as auth
 
 aab, track = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "alpha")
 HERE = os.path.dirname(os.path.abspath(__file__))
-notes = json.load(open(os.path.join(HERE, "release-notes.json")))
+notes = json.load(open(os.environ.get("RELEASE_NOTES") or os.path.join(HERE, "release-notes.json")))
 API, UPLOAD = auth.API, auth.UPLOAD
 
 edit = auth.call("POST", f"{API}/edits")["id"]
