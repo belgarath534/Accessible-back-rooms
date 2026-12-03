@@ -142,6 +142,7 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
         <button id="mNews"><span data-l="en">What's new</span><span data-l="pt">Novidades</span></button>
         <button id="mCredits"><span data-l="en">Credits</span><span data-l="pt">Créditos</span></button>
         <a id="mDiscord" class="linkBtn" href="https://discord.gg/s85X4c6Fns" target="_blank" rel="noopener"><span data-l="en">Join our Discord community</span><span data-l="pt">Entre na nossa comunidade no Discord</span></a>
+        <a id="mFeedback" class="linkBtn" href="#" target="_blank" rel="noopener" hidden><span data-l="en">Send feedback or report a bug</span><span data-l="pt">Enviar opinião ou relatar um bug</span></a>
       </div>
       <p class="version"><span data-l="en">Version</span><span data-l="pt">Versão</span> <span class="ver"></span></p>
     </div>
@@ -1135,7 +1136,16 @@ select,input[type=text]{font:inherit;padding:.6em;border-radius:10px;border:2px 
 <script src="js/mlweights.js"></script>
 <script>
 "use strict";
-const VERSION='1.7';
+const VERSION='1.7.1';
+// Player feedback form (Google Forms). FEEDBACK_ENTRY is the id of the "Game version and device"
+// question, filled in for the player. Empty FEEDBACK_URL hides the button.
+const FEEDBACK_URL='', FEEDBACK_ENTRY='';
+function feedbackLink(){if(!FEEDBACK_URL)return '';const C=window.Capacitor;
+  const plat=C&&C.getPlatform?C.getPlatform():'web';const ua=navigator.userAgent;
+  const dev=plat==='ios'?'iPhone/iPad iOS '+((ua.match(/OS (\d+[_\d]*)/)||[,''])[1].replace(/_/g,'.')):plat==='android'?'Android '+((ua.match(/Android ([\d.]+)/)||[,''])[1]):'Web';
+  const info='Version '+VERSION+', '+dev+(LANG==='pt'?', PT':', EN');
+  if(!FEEDBACK_ENTRY)return FEEDBACK_URL;
+  return FEEDBACK_URL.split('?')[0]+'?usp=pp_url&entry.'+FEEDBACK_ENTRY+'='+encodeURIComponent(info);}
 /* ============================== helpers ============================== */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const rand=n=>Math.floor(Math.random()*n);
@@ -4851,6 +4861,7 @@ $('#kokDl').addEventListener('click',()=>KOK.install('small'));
 $('#kokDlHq').addEventListener('click',()=>KOK.install('hq'));
 $('#kokDel').addEventListener('click',()=>KOK.drop());
 $('#kokPreview').addEventListener('click',kokPreview);
+{const fb=$('#mFeedback');if(fb&&FEEDBACK_URL){fb.hidden=false;fb.href=feedbackLink();fb.addEventListener('click',()=>{fb.href=feedbackLink();});}}
 $('#kokSpeed').addEventListener('input',e=>{S.ksp=+(+e.target.value).toFixed(1);lsSet('br_ksp',S.ksp);e.target.setAttribute('aria-valuetext',S.ksp.toFixed(1)+'x');});
 $('#kokVol').addEventListener('input',e=>{S.kvol=Math.round(+e.target.value)/100;lsSet('br_kvol',S.kvol);e.target.setAttribute('aria-valuetext',Math.round(S.kvol*100)+'%');});
 $('#kokVol').addEventListener('change',()=>{clearTimeout(KOK.spT);KOK.spT=setTimeout(kokPreview,400);});
