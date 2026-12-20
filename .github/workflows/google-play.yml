@@ -13,7 +13,7 @@ on:
       job:
         description: Which job
         type: choice
-        options: [playgames, playgames-cleanup, playgames-inspect, playgames-delete-achievements, playgames-fetch-ids, playgames-add-new, listing]
+        options: [playgames, playgames-cleanup, playgames-inspect, playgames-delete-achievements, playgames-fetch-ids, playgames-add-new, playgames-update-text, listing]
         default: playgames
 
 jobs:
@@ -36,6 +36,7 @@ jobs:
           case "${{ inputs.job }}" in
             listing) python -u tools/googleplay/listing.py ;;
             playgames-cleanup) cd tools/playgames && python -u cleanup.py ;;
+            playgames-update-text) cd tools/playgames && UPDATE_IDS=br_lurkbreath python -u update_text.py ;;
             playgames-inspect) cd tools/playgames && python -u pg_inspect.py ;;
             playgames-delete-achievements) cd tools/playgames && python -u delete_achievements.py ;;
             playgames-fetch-ids) cd tools/playgames && python -u fetch_ids.py ;;

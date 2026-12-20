@@ -26,7 +26,7 @@ BEST.lurker={en:['Something tall that lives in the dark corners of the Backrooms
 if(typeof BORDER!=='undefined'&&!BORDER.includes('lurker'))BORDER.splice(2,0,'lurker');
 ACH.push({id:'lurkwin',en:['Unheard','Escape the Lurker mode.'],pt:['Sem Ser Ouvido','Escape do modo Espreitador.']},
          {id:'lurknerves',en:['Nerves of Steel','Escape the Lurker mode without hiding once.'],pt:['Nervos de Aço','Escape do modo Espreitador sem se esconder nenhuma vez.']},
-         {id:'lurkbreath',en:['Hold Your Breath','Hide while the Lurker stops right outside, and let it walk away.'],pt:['Prenda a Respiração','Fique escondido enquanto o Espreitador para bem do lado de fora, e deixe ele ir embora.']});
+         {id:'lurkbreath',en:['Right Outside','Hide while the Lurker stops right outside, and let it walk away.'],pt:['Bem do Lado de Fora','Fique escondido enquanto o Espreitador para bem do lado de fora, e deixe ele ir embora.']});
 Object.assign(PT,{'the lurker':'o espreitador','the lurker endless':'o espreitador infinito'});
 
 /* ---------- how far it hears you ---------- */
