@@ -727,6 +727,45 @@
     "name": "Estátua",
     "desc": "Passe pelo Homem da Caixinha de Música sem se mexer no silêncio nem uma vez."
    }
+  },
+  {
+   "id": "br_lurkwin",
+   "points": 0,
+   "hidden": false,
+   "en": {
+    "name": "Unheard",
+    "desc": "Escape the Lurker mode."
+   },
+   "pt": {
+    "name": "Sem Ser Ouvido",
+    "desc": "Escape do modo Espreitador."
+   }
+  },
+  {
+   "id": "br_lurknerves",
+   "points": 0,
+   "hidden": false,
+   "en": {
+    "name": "Nerves of Steel",
+    "desc": "Escape the Lurker mode without hiding once."
+   },
+   "pt": {
+    "name": "Nervos de Aço",
+    "desc": "Escape do modo Espreitador sem se esconder nenhuma vez."
+   }
+  },
+  {
+   "id": "br_lurkbreath",
+   "points": 0,
+   "hidden": false,
+   "en": {
+    "name": "Hold Your Breath",
+    "desc": "Hide while the Lurker stops right outside, and let it walk away."
+   },
+   "pt": {
+    "name": "Prenda a Respiração",
+    "desc": "Fique escondido enquanto o Espreitador para bem do lado de fora, e deixe ele ir embora."
+   }
   }
  ],
  "leaderboards": [

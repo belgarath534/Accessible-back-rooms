@@ -271,6 +271,8 @@ select,input[type=text],textarea{font:inherit;padding:.6em;border-radius:10px;bo
         <li><b>Mark</b>: scratch a mark where you stand. <b>Find mark</b>: hear the way back to it.</li>
         <li><b>Status</b>, <b>repeat</b>, <b>help</b>. <b>Pause</b> opens the pause menu, where you can resume, restart the level, or <b>quit to main menu</b>.</li>
       </ul>
+      <h2>The Lurker</h2>
+      <p>A mode where one creature hunts you by sound. Stand still or hide and it cannot find you. Sneak, walk or run and it hears you from further and further away. Listen to its music and its footsteps to know where it is. Escape six levels, or try the endless version.</p>
       <h2>Endless mode</h2>
       <p>Random Backrooms levels that never end. Each level is bigger and more crowded than the last. How deep can you go?</p>
       <h2>Keyboard</h2>
@@ -301,6 +303,8 @@ select,input[type=text],textarea{font:inherit;padding:.6em;border-radius:10px;bo
         <li><b>Marcar</b>: deixar uma marca onde você está. <b>Achar marca</b>: ouvir o caminho de volta até ela.</li>
         <li><b>Status</b>, <b>repetir</b>, <b>ajuda</b>. <b>Pausa</b> abre o menu de pausa, onde você pode retomar, reiniciar o nível ou <b>sair para o menu principal</b>.</li>
       </ul>
+      <h2>O Espreitador</h2>
+      <p>Um modo em que uma criatura caça você pelo som. Fique parado ou se esconda e ela não te acha. Andando devagar, normal ou correndo, ela ouve você de cada vez mais longe. Escute a música e os passos dela para saber onde ela está. Escape de seis níveis, ou tente a versão infinita.</p>
       <h2>Modo infinito</h2>
       <p>Níveis aleatórios dos Backrooms que nunca acabam. Cada nível é maior e mais cheio que o anterior. Até onde você consegue descer?</p>
       <h2>Teclado</h2>
@@ -313,7 +317,16 @@ select,input[type=text],textarea{font:inherit;padding:.6em;border-radius:10px;bo
   <section id="news" class="screen news" hidden aria-labelledby="newsTitle">
     <h1 id="newsTitle" tabindex="-1"><span data-l="en">What's new</span><span data-l="pt">Novidades</span></h1>
     <div data-l="en">
-      <h2>Version 1.7 (test): The Music Box Man</h2>
+      <h2>Version 1.8: The Lurker</h2>
+      <ul>
+        <li>New mode: The Lurker. Something is down here with you. It cannot see, but it can hear. Escape six levels with it hunting you. Stand still and it cannot find you. Sneak and it only hears you up close. Walk and it hears you a few steps away. Run and it hears you from far away.</li>
+        <li>It has its own music: the closer it gets, the louder and more out of tune it sounds. Its slow footsteps tell you which side it is on. Hide if you have to, but if it hears you go in, it may find you.</li>
+        <li>The Lurker, endless: how deep can you go before it finds you?</li>
+        <li>The Lurker also turns up now and then in Endless mode, from depth 5.</li>
+        <li>New achievements: Unheard, Nerves of Steel and Hold Your Breath.</li>
+        <li>New: Send feedback or report a bug, from the main menu. Your message goes straight to the developer.</li>
+      </ul>
+      <h2>Version 1.7: The Music Box Man</h2>
       <ul>
         <li>New creature: the Music Box Man. On some levels, near the exit, all the music stops and a music box starts to play. Move only while it plays. When it stops, freeze. You get one second. Listen, look and status are safe. If he sees you move, he walks you back to where the room began.</li>
         <li>New achievement: Statue. Get past the Music Box Man without moving in the silence even once.</li>
@@ -632,7 +645,16 @@ select,input[type=text],textarea{font:inherit;padding:.6em;border-radius:10px;bo
       </ul>
     </div>
     <div data-l="pt">
-      <h2>Versão 1.7 (teste): o Homem da Caixinha de Música</h2>
+      <h2>Versão 1.8: o Espreitador</h2>
+      <ul>
+        <li>Novo modo: o Espreitador. Tem alguma coisa aqui embaixo com você. Ela não enxerga, mas ouve. Escape de seis níveis com ela caçando você. Fique parado e ela não te acha. Andando devagar, ela só ouve de perto. Andando normal, ela ouve a alguns passos. Correndo, ela ouve de longe.</li>
+        <li>Ela tem sua própria música: quanto mais perto, mais alta e mais desafinada. Os passos lentos dizem de que lado ela está. Se esconda se precisar, mas se ela ouvir você entrar, pode te achar.</li>
+        <li>O Espreitador, infinito: até onde você chega antes que ele te ache?</li>
+        <li>O Espreitador também aparece de vez em quando no modo infinito, a partir da profundidade 5.</li>
+        <li>Novas conquistas: Sem Ser Ouvido, Nervos de Aço e Prenda a Respiração.</li>
+        <li>Novidade: Enviar opinião ou relatar um bug, pelo menu principal. Sua mensagem vai direto para o desenvolvedor.</li>
+      </ul>
+      <h2>Versão 1.7: o Homem da Caixinha de Música</h2>
       <ul>
         <li>Nova criatura: o Homem da Caixinha de Música. Em alguns níveis, perto da saída, toda a música para e uma caixinha de música começa a tocar. Só se mexa enquanto ela toca. Quando parar, congele. Você tem um segundo. Escutar, olhar e status são seguros. Se ele vir você se mexer, ele leva você de volta para onde a sala começou.</li>
         <li>Nova conquista: Estátua. Passe pelo Homem da Caixinha de Música sem se mexer no silêncio nem uma vez.</li>
@@ -1142,7 +1164,7 @@ select,input[type=text],textarea{font:inherit;padding:.6em;border-radius:10px;bo
 <script src="js/mlweights.js"></script>
 <script>
 "use strict";
-const VERSION='1.7.2';
+const VERSION='1.8';
 // Player feedback: sent to the developer's email through Formspree, like Night Watch and Dungeon Descent.
 const FEEDBACK_URL='https://formspree.io/f/mkjnkenn';
 function fbDevice(){const C=window.Capacitor,plat=C&&C.getPlatform?C.getPlatform():'web',ua=navigator.userAgent;
@@ -2808,6 +2830,8 @@ function parseEn(s){
   if(has(/ (help|commands|what can i say) /))return{c:'help'};
   if(has(/ (repeat|say again|say that again|pardon|what did you say) /))return{c:'repeat'};
   if(has(/ (tape|recording|cassette) /))return{c:'tape'};
+  if(has(/ (lurker endless|endless lurker|lurker infinite) /))return{c:'lurkend'};
+  if(has(/ (lurker|the lurker|lurker mode) /))return{c:'lurk'};
   if(has(/ (endless|infinite|endless mode) /))return{c:'endless'};
   if(has(/ (achievements|achievement|trophies|trophy) /))return{c:'ach'};
   if(has(/ (find mark|find my mark|find the mark|where is my mark|where s my mark|go to mark|back to mark|back to my mark) /))return{c:'findmark'};
@@ -2907,6 +2931,8 @@ function parsePt(s){
   if(has(/ (ajuda|comandos|o que posso dizer|o que eu posso dizer) /))return{c:'help'};
   if(has(/ (repetir|repete|repita|o que voce disse) /))return{c:'repeat'};
   if(has(/ (fita|gravacao|cassete) /))return{c:'tape'};
+  if(has(/ (espreitador infinito|lurker infinito) /))return{c:'lurkend'};
+  if(has(/ (espreitador|o espreitador|lurker) /))return{c:'lurk'};
   if(has(/ (infinito|modo infinito|sem fim) /))return{c:'endless'};
   if(has(/ (conquistas|conquista|trofeus|trofeu) /))return{c:'ach'};
   if(has(/ (achar marca|achar a marca|acha a marca|onde esta a marca|onde esta minha marca|onde ta a marca|cade a marca|cade minha marca|voltar para a marca|voltar pra marca) /))return{c:'findmark'};
@@ -3002,7 +3028,7 @@ function showMain(prefix=''){
   if(G.jukeAmb){G.jukeAmb=null;clearAmb();}
   $('#mContinue').hidden=!lsGet('br_save',null); $('#mLevels').hidden=chaptersOpen().length<2; $('#mExtra').hidden=!extrasOpen(); $('#mNgp').hidden=!extrasOpen();
   menuMusic();
-  const opts=['play',$('#mContinue').hidden?null:'continue',$('#mLevels').hidden?null:'level select',$('#mExtra').hidden?null:'extra levels',$('#mNgp').hidden?null:'new game plus','daily challenge','endless mode','night watch','hunter mode','tutorial','settings','how to play','jukebox','bestiary','journal','achievements','what is new','credits'].filter(Boolean).map(o=>t(o));
+  const opts=['play',$('#mContinue').hidden?null:'continue',$('#mLevels').hidden?null:'level select',$('#mExtra').hidden?null:'extra levels',$('#mNgp').hidden?null:'new game plus','daily challenge','endless mode','the lurker','the lurker endless','night watch','hunter mode','tutorial','settings','how to play','jukebox','bestiary','journal','achievements','what is new','credits'].filter(Boolean).map(o=>t(o));
   let ev='';if(!G.evTold){if(isBday())ev=t('Today is October 9, the birthday of Leo, who made this game. The Backrooms are celebrating too. Look for the birthday cake hidden in a level.')+' ';else if(isHalloween())ev=t('Happy Halloween! Until November 1, there is candy hidden in every level, and trick-or-treaters wander the halls. Not all of them are kids.')+' ';if(ev)G.evTold=true;}
   show('menu',prefix+ev+t('Main menu. Say or choose: {opts}.',{opts:opts.join(', ')}));
 }
@@ -3248,7 +3274,7 @@ function startChapter(i){G.hard=false;G.ngp=0;G.skills=new Set();
   enterLevel('');
 }
 function continueGame(){if(!loadCheckpoint())return say(t('There is no saved checkpoint.'));G.startTime=Date.now();G.sneak=false;setSneakUI();enterLevel(t('Checkpoint loaded.'));}
-function retryLevel(){if(G.mode==='endless')return startEndless();if(G.mode==='daily')return startDaily();if(G.mode==='extra')return startExtra(G.xn);if(G.mode==='tutorial')return startTutorial(G.tutThenPlay);const s=lsGet('br_save',null);if(s&&s.level===G.level){G.inv={...freshInv(),...s.inv};G.tapes=new Set(s.tapes);}G.sanity=100;G.sneak=false;setSneakUI();enterLevel(t('You try again.'));}
+function retryLevel(){if(G.mode==='endless'&&G.lurk)return lurkRetry();if(G.mode==='endless')return startEndless();if(G.mode==='daily')return startDaily();if(G.mode==='extra')return startExtra(G.xn);if(G.mode==='tutorial')return startTutorial(G.tutThenPlay);const s=lsGet('br_save',null);if(s&&s.level===G.level){G.inv={...freshInv(),...s.inv};G.tapes=new Set(s.tapes);}G.sanity=100;G.sneak=false;setSneakUI();enterLevel(t('You try again.'));}
 function resume(){if(G.state!=='paused')return;G.state='play';show('game');ambience();levelMusic();if(G.mode==='tutorial')return say(tutText(G.tutStep));say(t('Resumed. {name}. {paths}',{name:LX('name'),paths:pathsText()}));}
 
 /* ============================== game logic ============================== */
@@ -3474,6 +3500,7 @@ function monstersTurn(){
     if(m.stuck>0){m.stuck--;if(m.stuck===0)G.extras.push({text:t('Somewhere, metal groans as something tears itself free from your trap.')});continue;}
     if(m.shriek>0)m.shriek--;
     if(T.npc){if(m.type!=='marcus'&&Math.random()<0.3)wander(m);continue;}
+    if(m.type==='lurker'&&window.lurkerTurn){lurkerTurn(m,d,dist);continue;}
     if(m.type==='wallcrawler'){crawlerTurn(m,Df);continue;}
     if(m.type==='lookalike'&&lookalikeTurn(m,d))continue;
     if(m.type==='janitor'&&G.steps%2){janitorClean(m);continue;}
@@ -3531,7 +3558,7 @@ function monstersTurn(){
   G._pPos=[G.x,G.y];
   if(G.noise&&G.noise.turns<=0)G.noise=null;
   // footsteps of whatever just moved nearby, nearest first
-  if(A.ctx&&!G.inHide){const d2=bfs(G.x,G.y);G.mons.map((m,i)=>({m,moved:before[i]&&(before[i][0]!==m.x||before[i][1]!==m.y),d:d2[m.y][m.x]})).filter(o=>o.moved&&o.d<=(has('keen')?9:7)&&o.d>0&&o.m.type!=='wallcrawler'&&o.m.type!=='echo').sort((a,b)=>a.d-b.d).slice(0,2)
+  if(A.ctx&&!G.inHide){const d2=bfs(G.x,G.y);G.mons.map((m,i)=>({m,moved:before[i]&&(before[i][0]!==m.x||before[i][1]!==m.y),d:d2[m.y][m.x]})).filter(o=>o.moved&&o.d<=(has('keen')||o.m.type==='lurker'?9:7)&&o.d>0&&o.m.type!=='wallcrawler'&&o.m.type!=='echo').sort((a,b)=>a.d-b.d).slice(0,2)
     .forEach((o,k)=>{const {pan,behind}=relDirWords(o.m.x,o.m.y);setTimeout(()=>sfx(monStep,o.m,pan,clamp(1.05-o.d*0.13,0.12,1),clamp((o.d-1)*0.12+(behind?0.15:0),0,0.85)),380+k*260);});}
 }
 function caughtBy(m){seeMon(m.type);
@@ -4162,7 +4189,7 @@ function status(){
   const I=G.inv; const b=[LX('name')+'.',...(G.puz&&!G.puz.done?[t('{n} of 3 {objs} done.',{n:G.puz.next,objs:PUZ()[1]})]:[]),...(G.code&&!G.code.done?[t('Door code numbers found: {c}.',{c:G.code.digits.map((d,i)=>G.code.found[i]?d:'?').join(' ')})]:[]),t('Sanity {n} percent.',{n:Math.round(G.sanity)}),t('Almond water: {n}.',{n:I.water}),t('Firecrackers: {n}.',{n:I.fire}),t('Sprints: {n}.',{n:I.energy}),...[['ration','Royal Rations: {n}.'],['flare','Flares: {n}.'],['trap','Bear traps: {n}.'],['decoy','Music boxes: {n}.'],['firesalt','Firesalt: {n}.'],['glow','Glow sticks: {n}.'],['compass','Compasses: {n}.'],['adren','Adrenaline shots: {n}.'],['mystery','Mystery bottles: {n}.'],['pill','Strange pills: {n}.'],['jelly','Moth Jelly: {n}.'],['cashew','Cashew Water: {n}.'],['chime','Wind chimes: {n}.'],['camera','Cameras: {n}.']].filter(([k])=>I[k]).map(([k,s])=>t(s,{n:I[k]}))];
   if(I.flashlight)b.push(t(I.light?'Flashlight on, battery {n} percent.':'Flashlight off, battery {n} percent.',{n:Math.round(I.battery)})); else if(I.battery)b.push(t('A battery, but no flashlight.'));
   if(I.radio)b.push(t('You have a walkie-talkie.')); if(L().locked)b.push(t(I.keycard?'You have the keycard.':'You need the keycard.'));
-  if(G.mode==='endless')b.unshift(t('Endless mode, depth {n}.',{n:G.depth}));
+  if(G.mode==='endless')b.unshift(G.lurk?lurkStatus():t('Endless mode, depth {n}.',{n:G.depth}));
   else if(G.mode==='daily')b.unshift(t('Daily challenge. Today’s twist: {tw}',{tw:TWISTS[LANG][G.edef.twist]}));
   else if(G.mode==='extra')b.unshift(t('Extra levels. Your deepest is Level {n}.',{n:lsGet('br_extra',FIRSTX)})); else b.push(t('Tapes found: {n} of {total}.',{n:G.tapes.size,total:NTAPES})); if(G.sneak)b.push(t('You are sneaking.')); b.push(t('Facing {d}. Difficulty: {diff}.',{d:DIRN(G.f),diff:DL()}));
   say(b.join(' '));
@@ -4206,6 +4233,7 @@ function levelComplete(parts){
       initAudio();newLevel();show('game');say(introText()+' '+pathsText());},4500);
     return;
   }
+  if(G.mode==='endless'&&G.lurk&&window.lurkExit&&lurkExit(parts,exitText))return;
   if(G.mode==='endless'){
     G.depth++; const best=lsGet('br_best',0); if(G.depth>best){lsSet('br_best',G.depth);if(window.GC)GC.score('depth',G.depth);}
     if(G.depth>=10)unlock('deep10'); if(G.depth>=25)unlock('deep25');
@@ -4260,6 +4288,7 @@ function continueNext(){
 function gameOver(parts){
   G.deaths++; jumpscare(); clearAmb(); stopAllMusic(0.5);
   if(G.mode==='daily'){G.state='over';showEnd(t('THE DAILY CHALLENGE WINS'),[[t('Steps'),G.steps],[t('Time'),elapsedText()]],[...parts,t('Your sanity hits zero. Today’s maze beat you. Say play again to try once more.')].join(' '));return;}
+  if(G.mode==='endless'&&G.lurk&&window.lurkOver)return lurkOver(parts);
   if(G.mode==='endless'){
     G.state='over'; const best=Math.max(lsGet('br_best',0),G.depth); lsSet('br_best',best);
     showEnd(t('THE BACKROOMS WIN'),[[t('Depth reached'),G.depth],[t('Best depth'),best],[t('Time'),elapsedText()],[t('Steps'),G.steps]],[...parts,t('Your sanity hits zero. The Backrooms swallow you at depth {n}.',{n:G.depth})].join(' '));
@@ -4298,7 +4327,7 @@ const SPOTS={en:{school:['a row of lockers','a teacher’s desk','a janitor’s 
 function spotName(k){const a=L().amb;const list=SPOTS[LANG][a]||SPOTS[LANG].x;return list[G.spots.get(k)%list.length];}
 function enterHide(){
   if(G.ev&&G.ev.k==='coming')G.ev.safe=true;
-  G.inHide=true; G.hideNear=false; sfx(creak); echoMimic('creak'); play('breath',{vol:0.35,muffle:0.5});
+  G.inHide=true; G.hideNear=false; if(window.lurkSawHide)lurkSawHide(); sfx(creak); echoMimic('creak'); play('breath',{vol:0.35,muffle:0.5});
   say(t('You squeeze into {spot} and keep perfectly still. Nothing can find you in here, unless it gets lucky. Say listen to hear what is outside, or move to climb out.',{spot:spotName(key(G.x,G.y))}));
 }
 function exitHide(){if(!G.inHide)return '';G.inHide=false;sfx(creak);return t('You climb out.');}
@@ -4310,9 +4339,10 @@ function hideTick(){
   if(G.sanity<=0){G.inHide=false;return gameOver([]);}
   if(near&&near.d<=1&&near.m.type!=='moths'){
     const {pan}=relDirWords(near.m.x,near.m.y); sfx(sniff,pan); monSound(near.m,pan,0.5,0.4);
-    if(G.hideNear&&Math.random()<(has('shadow')?0.08:0.18)){G.inHide=false;const c=caughtBy(near.m);updateHUD();if(G.sanity<=0)return gameOver([c]);return say(t('It tears your hiding spot open!')+' '+c+' '+pathsText());}
+    if(near.m.type==='lurker')G.lurkNearHide=true;
+    if(G.hideNear&&Math.random()<(near.m.type==='lurker'?(near.m.sawHide?0.5:0):has('shadow')?0.08:0.18)){G.inHide=false;const c=caughtBy(near.m);updateHUD();if(G.sanity<=0)return gameOver([c]);return say(t('It tears your hiding spot open!')+' '+c+' '+pathsText());}
     if(!G.hideNear){G.hideNear=true;say(t('Something stops right outside. It sniffs at your hiding spot.'));}
-  }else if(G.hideNear){G.hideNear=false;unlock('hideseek');say(t('It moves on. You let out your breath.'));}
+  }else if(G.hideNear){G.hideNear=false;unlock('hideseek');if(G.lurkNearHide){G.lurkNearHide=false;unlock('lurkbreath');}say(t('It moves on. You let out your breath.'));}
 }
 function marcusCall(){
   const m=G.mons.find(m=>m.type==='marcus'); if(!m||G.steps%2)return;
@@ -4368,6 +4398,7 @@ function endTutorial(skipped,done){
 }
 // ---------- endless mode ----------
 function endlessDef(depth){
+  if(G.lurk&&window.lurkDef)return lurkDef(depth);
   const pool=LEVELS.map((l,i)=>i).filter(i=>!LEVELS[i].run&&!LEVELS[i].secret);
   const base=pick(pool), b=LEVELS[base]; const sz=Math.min(6+Math.ceil(depth/2),14);
   const def={...b,base,w:sz,h:Math.max(5,sz-1),mons:[...b.mons],items:{...b.items}};
@@ -4375,6 +4406,7 @@ function endlessDef(depth){
   for(let i=0;i<Math.floor(depth/4);i++)def.mons.push(pick(['howler','hound','smiler','party']));
   if(depth>=3&&Math.random()<0.35)def.mons.push('echo');
   def.mbm=depth>=4&&Math.random()<0.3;
+  if(depth>=5&&!def.mbm&&window.lurkDef&&Math.random()<0.15)def.mons.push('lurker');
   if(def.mons.some(m=>MT[m].hostile))def.calm=false;
   def.pt={...b.pt}; return def;
 }
@@ -4517,7 +4549,7 @@ function startExtra(n){G.hard=false;G.ngp=0;G.skills=new Set(lsGet('br_ngpskills
   initAudio(); newLevel(); show('game');
   say(t('Extra levels. The story is over, but the Backrooms keep going.')+' '+introText()+' '+pathsText());
 }
-function startEndless(){G.hard=false;G.ngp=0;G.skills=new Set();
+function startEndless(){G.lurk=null;G.hard=false;G.ngp=0;G.skills=new Set();
   G.mode='endless'; G.depth=1; G.inv=freshInv(); G.inv.flashlight=true; G.inv.battery=60; G.inv.radio=true;
   G.sanity=100; G.steps=0; G.deaths=0; G.tapes=new Set(); G.lastTape=-1; G.drank=false; G.startTime=Date.now(); G.sneak=false; setSneakUI();
   G.edef=endlessDef(1); G.level=G.edef.base; initAudio(); newLevel(); show('game');
@@ -4662,8 +4694,14 @@ setInterval(()=>{
   if(performance.now()-Math.max(G.lastAct||0,G.quietUntil||0,G.holdSpeech||0)<idle)return;
   G.lastAct=performance.now();
   const dist=bfs(G.x,G.y);
+  // the Lurker cannot hear you stand still: it keeps roaming and searching, but does not come for you
+  const lk=G.mons.filter(m=>m.type==='lurker');
+  if(lk.length&&window.lurkerTurn){G._pPos=[G.x,G.y];G.sprinted=false;lk.forEach(m=>{const b=[m.x,m.y];lurkerTurn(m,dist[m.y][m.x],dist);const d2=bfs(G.x,G.y)[m.y][m.x];
+    if(A.ctx&&(b[0]!==m.x||b[1]!==m.y)&&d2>0&&d2<=9){const {pan,behind}=relDirWords(m.x,m.y);sfx(monStep,m,pan,clamp(1.05-d2*0.13,0.12,1),clamp((d2-1)*0.12+(behind?0.15:0),0,0.85));}});
+    const lp=[];if(checkCaught(lp)){updateHUD();if(G.sanity<=0)return gameOver(lp);return say(lp.join(' ')+' '+pathsText());}
+    if(G.extras&&G.extras.length){const ex=G.extras.splice(0);say(ex.map(e=>e.text).join(' '));}}
   // the nearest thing that can come for you does, even from far away: it stalks you while you wait
-  const hunters=G.mons.filter(m=>(MT[m.type].hostile||(m.type==='moths'&&G.inv.light))&&!(m.type==='watcher'&&G.watchFreeze>0)&&m.type!=='librarian'&&!m.disguised&&(m.type!=='deep'||isWater(G.x,G.y))).sort((a,b)=>dist[a.y][a.x]-dist[b.y][b.x]);
+  const hunters=G.mons.filter(m=>m.type!=='lurker'&&(MT[m.type].hostile||(m.type==='moths'&&G.inv.light))&&!(m.type==='watcher'&&G.watchFreeze>0)&&m.type!=='librarian'&&!m.disguised&&(m.type!=='deep'||isWater(G.x,G.y))).sort((a,b)=>dist[a.y][a.x]-dist[b.y][b.x]);
   const m=hunters[0]; if(!m)return; const far=dist[m.y][m.x]>MT[m.type].sense+DF().sense+1;
   if(m.type==='wallcrawler'){G._pPos=[G.x,G.y];crawlerTurn(m,DF());}else moveMon(m,stepToward(dist,m.x,m.y)); if(far){if(Math.random()<0.5){const {pan}=relDirWords(m.x,m.y);monSound(m,pan,0.2,0.75);}if(dist[m.y][m.x]>MT[m.type].sense+DF().sense+2)return;}
   const parts=[]; if(checkCaught(parts)){updateHUD();if(G.sanity<=0)return gameOver(parts);return say(t('You waited too long. {caught} {paths}',{caught:parts.join(' '),paths:pathsText()}));}
@@ -4701,6 +4739,8 @@ function run(c,n,r){
     if(c==='help')return narrateMenu(t(screen==='menu'?'Say play, continue, level select, extra levels, new game plus, daily challenge, endless mode, tutorial, settings, how to play, achievements, what is new, or credits.':screen==='pause'?'Say resume, restart level, settings, how to play, or quit to main menu.':'Say back to return to the menu.'));
     if(c==='diff')return applySetting('diff',n);
     if(c==='endless')return startEndless();
+    if(c==='lurk'&&window.startLurker)return startLurker(false);
+    if(c==='lurkend'&&window.startLurker)return startLurker(true);
     if(c==='tutorial')return startTutorial(false);
     if(c==='ach')return show('ach',renderAch());
     if(c==='journal')return openJournal();
@@ -4712,7 +4752,7 @@ function run(c,n,r){
     if(c==='words')return openWords();
     if(c==='levels')return chaptersOpen().length<2?narrateMenu(t('Level select unlocks after you finish Level 0.')):openLevels();
     if(c==='chapter')return startChapter(n);
-    if((c==='retry'||c==='play')&&screen==='end'&&G.mode==='endless')return startEndless();
+    if((c==='retry'||c==='play')&&screen==='end'&&G.mode==='endless')return G.lurk?lurkRetry():startEndless();
     if((c==='retry'||c==='play')&&screen==='end'&&G.mode==='daily')return startDaily();
     if(c==='daily')return startDaily();
     if(c==='continue')return continueGame();
@@ -4903,7 +4943,7 @@ $$('.choice').forEach(b=>b.addEventListener('click',()=>applySetting(b.dataset.s
 $('#fasterBtn').addEventListener('click',()=>run('faster'));
 $('#slowerBtn').addEventListener('click',()=>run('slower'));
 $('#resetSave').addEventListener('click',()=>{lsDel('br_save');say(t('Saved checkpoint deleted.'),{log:false});});
-$('#endAgain').addEventListener('click',()=>G.mode==='endless'?startEndless():G.mode==='daily'?startDaily():openSetup());
+$('#endAgain').addEventListener('click',()=>G.mode==='endless'?(G.lurk?lurkRetry():startEndless()):G.mode==='daily'?startDaily():openSetup());
 $('#mDaily').addEventListener('click',()=>run('daily'));
 $('#endMenu').addEventListener('click',()=>{G.state='menu';showMain();});
 $$('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{let c=b.dataset.cmd;if(c==='sneak'&&G.sneak)c='unsneak';run(c,c==='light'?'toggle':c==='code'?undefined:b.dataset.n!==undefined?+b.dataset.n:1,0);}));
@@ -4929,6 +4969,7 @@ applyLang(); syncChoices();
 <script src="js/r3d.js"></script>
 <script src="js/nightwatch.js"></script>
 <script src="js/hunter.js"></script>
+<script src="js/lurker.js"></script>
 <script src="js/playgames-ids.js"></script>
 <script src="js/gamecenter.js"></script>
 <script src="js/visual.js"></script>
